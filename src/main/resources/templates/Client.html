@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+ xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+ 
+<head>
+<title>Gestion des Clients</title>
+<link rel="stylesheet" href="Css/style.css" />
+<!-- Boxicons CDN Link -->
+<link href="boxicons-master/css/boxicons.min.css" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+</head>
+
+<body>
+
+    <div th:replace="~{inclusions/BarLateral :: BarLateral} "></div>
+    
+    
+    
+<section class="home-section">
+
+	<nav>
+		<div class="sidebar-button">
+			<i class="bx bx-menu sidebarBtn"></i> <span class="dashboard">Client</span>
+		</div>
+
+		<div class="search-box">
+			<input id="recherche" type="text" placeholder="Recherche..." />
+		</div>
+
+		<div class="profile-details">
+			<!--<img src="images/profile.jpg" alt="">-->
+			<span class="admin_name"></span>
+		</div>
+	</nav>
+
+	<div class="home-content">
+		<div class="overview-boxes">
+			<div class="box">
+					<form id="form" th:object="${Client}">
+					
+					    <input type="hidden" th:field="*{id}">
+                       
+						<label for="Nom">Nom:</label> 
+						<input type="text" id="Nom" name="Nom" th:field="*{Nom}" required> 
+						
+						<label for="Adresse">Adresse:</label> 
+						<input type="text" id="Adresse" name="Adresse" th:field="*{Adresse}" required>
+						
+					
+                        <button onclick="EnreC()" type="button">Enregistrer</button>
+                        <button onclick="ModifC()" type="button">Modifier</button>
+                       
+					</form>
+				</div>
+
+			<div class="box">
+
+				<table class="mtable">
+					<thead>
+						<tr>
+							<th>#</th>
+							<th>Nom</th>
+							<th>Adresse</th>
+							<th>Actions</th>					
+						</tr>
+					</thead>
+
+
+					<tbody id="ResultsTableBody">
+						
+						<tr th:each="c:${tabClient}">
+						
+						   <td th:text="${c.id}"></td>
+						   <td th:text="${c.Nom}"></td>
+						   <td th:text="${c.Adresse}"></td>
+						   
+						   <td>
+						      <a th:href="@{/MIclient?(id=${c.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
+						      <a th:href="@{/Sclient?(id=${c.id}) }" th:name="${c.Nom}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						   </td>
+						   
+						</tr>
+						
+					</tbody>
+
+				</table>
+				
+				
+			</div>
+
+		</div>
+	</div>
+
+  	<div th:replace="~{inclusions/Copyright :: Copy}"></div>
+
+</section>
+
+	<script>
+		function EnreC() {
+			document.getElementById("form").method="post";
+			document.getElementById("form").action="/Aclient";
+			document.getElementById("form").submit();
+		}
+
+		function ModifC() {
+			document.getElementById("form").method="post";
+			document.getElementById("form").action = "/MFclient";
+			document.getElementById("form").submit();
+		}
+	</script>
+
+
+	<div th:replace="~{inclusions/Pied :: Pied}"></div>
+
+</body>
+</html>

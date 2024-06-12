@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+ xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+ 
+<head>
+<title>Gestion du Personnels</title>
+<link rel="stylesheet" href="Css/style.css" />
+<!-- Boxicons CDN Link -->
+<link href="boxicons-master/css/boxicons.min.css" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+</head>
+
+<body>
+
+    <div th:replace="~{inclusions/BarLateral :: BarLateral} "></div>
+    
+    
+    
+<section class="home-section">
+
+	<nav>
+		<div class="sidebar-button">
+			<i class="bx bx-menu sidebarBtn"></i> <span class="dashboard">Personnel</span>
+		</div>
+
+		<div class="search-box">
+			<input id="recherche" type="text" placeholder="Recherche..." />
+		</div>
+
+		<div class="profile-details">
+			<!--<img src="images/profile.jpg" alt="">-->
+			<span class="admin_name"></span>
+		</div>
+	</nav>
+
+	<div class="home-content">
+		<div class="overview-boxes">
+			<div class="box">
+					<form id="form" th:object="${Personnel}">
+					
+					    <input type="hidden" th:field="*{id}">
+                       
+						<label for="Nom">Nom:</label> 
+						<input type="text" id="Nom" name="Nom" th:field="*{Nom}" required> 
+						
+						<label for="Adresse">Adresse:</label> 
+						<input type="text" id="Adresse" name="Adresse" th:field="*{Adresse}" required>
+						
+						<label for="NU">Nom d'utilisateur:</label> 
+						<input type="text" id="NU" name="NU" th:field="*{NU}" required>
+						
+						<label for="MDP">Mot de Passe:</label> 
+						<input type="password" id="MDP" name="MDP" th:field="*{MDP}" required>
+						
+						<label for="groupe">Groupe:</label> 
+						
+						<select th:name="groupe">
+						   <option disabled selected>Choisissez</option>
+						   <option th:each="g:${tabGroupe}" th:value="${g.id}" th:text="${g.Designation}"></option>
+						</select>
+						
+                        <button onclick="EnreP()" type="button">Enregistrer</button>
+                        <button onclick="ModifP()" type="button">Modifier</button>
+                       
+					</form>
+				</div>
+
+			<div class="box">
+
+				<table class="mtable">
+					<thead>
+						<tr>
+							<th>#</th>
+							<th>Nom</th>
+							<th>Adresse</th>
+							<th>Nom d'Utilisateur</th>
+							<th>Mot de Passe</th>
+							<th>Groupe</th>
+							<th>Actions</th>					
+						</tr>
+					</thead>
+
+
+					<tbody id="ResultsTableBody">
+						
+						<tr th:each="p:${tabPersonnel}">
+						
+						   <td th:text="${p.id}"></td>
+						   <td th:text="${p.Nom}"></td>
+						   <td th:text="${p.Adresse}"></td>
+						   <td th:text="${p.NU}"></td>
+						   <td th:text="${p.MDP}"></td>
+						   <td th:text="${p.groupe.Designation}"></td>
+						   
+						   <td>
+						      <a th:href="@{/MIpersonnel?(id=${p.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
+						      <a th:href="@{/Spersonnel?(id=${p.id}) }" th:name="${p.NU}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						   </td>
+						   
+						</tr>
+						
+					</tbody>
+
+				</table>
+				
+				
+			</div>
+
+		</div>
+	</div>
+
+  	<div th:replace="~{inclusions/Copyright :: Copy}"></div>
+
+</section>
+
+	<script>
+		function EnreP() {
+			document.getElementById("form").method="post";
+			document.getElementById("form").action="/Apersonnel";
+			document.getElementById("form").submit();
+		}
+
+		function ModifP() {
+			document.getElementById("form").method="post";
+			document.getElementById("form").action = "/MFpersonnel";
+			document.getElementById("form").submit();
+		}
+	</script>
+
+
+	<div th:replace="~{inclusions/Pied :: Pied}"></div>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+ xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+ 
+<head>
+<title>Gestion des Vehicules</title>
+<link rel="stylesheet" href="Css/style.css" />
+<!-- Boxicons CDN Link -->
+<link href="boxicons-master/css/boxicons.min.css" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+</head>
+
+<body>
+
+    <div th:replace="~{inclusions/BarLateral :: BarLateral} "></div>
+    
+    
+    
+<section class="home-section">
+
+	<nav>
+		<div class="sidebar-button">
+			<i class="bx bx-menu sidebarBtn"></i> <span class="dashboard">Vehicule</span>
+		</div>
+
+		<div class="search-box">
+			<input id="recherche" type="text" placeholder="Recherche..." />
+		</div>
+
+		<div class="profile-details">
+			<!--<img src="images/profile.jpg" alt="">-->
+			<span class="admin_name"></span>
+		</div>
+	</nav>
+
+	<div class="home-content">
+		<div class="overview-boxes">
+			<div class="box">
+					<form id="form" th:object="${Vehicule}">
+					
+						<label for="Immatriculation">Immatriculation:</label> 
+						<input type="text" id="Immatriculation" name="Immatriculation" th:field="*{Immatriculation}" required> 
+						
+						<label for="Modele">Modele:</label> 
+						<input type="text" id="Modele" name="Modele" th:field="*{Modele}" required>
+						
+						<label for="Marque">Marque:</label> 
+						<input type="text" id="Marque" name="Marque" th:field="*{Marque}" required>
+						
+						<label for="Couleur">Couleur:</label> 
+						<input type="text" id="Couleur" name="Couleur" th:field="*{Couleur}" required>
+						
+						<label for="type">Est de type:</label> 
+						
+						<select th:name="type">
+						   <option disabled selected>Choisissez</option>
+						   <option th:each="t:${tabType}" th:value="${t.id}" th:text="${t.Designation}"></option>
+						</select>
+						
+                        <button onclick="EnreV()" type="button">Enregistrer</button>
+                        <button onclick="ModifV()" type="button">Modifier</button>
+                        <button onclick="EffacerV()" type="button">Effacer</button>
+					</form>
+				</div>
+
+			<div class="box">
+
+				<table class="mtable">
+					<thead>
+						<tr>
+							<th>Plaque</th>
+							<th>Modele</th>
+							<th>Marque</th>
+							<th>Couleur</th>
+							<th>Est de type</th>
+							<th>Actions</th>					
+						</tr>
+					</thead>
+
+
+					<tbody id="ResultsTableBody">
+						
+						<tr th:each="v:${tabVehicule}">
+						
+						   <td th:text="${v.Immatriculation}"></td>
+						   <td th:text="${v.Modele}"></td>
+						   <td th:text="${v.Marque}"></td>
+						   <td th:text="${v.Couleur}"></td>
+						   <td th:text="${v.type.Designation}"></td>
+						 
+						   <td>
+						      <a th:href="@{/MIvehicule?(id=${v.immatriculation}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
+						      <a th:href="@{/Svehicule?(id=${v.Immatriculation}) }" th:name="${v.Marque}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						   </td>
+						   
+						</tr>
+						
+					</tbody>
+
+				</table>
+				
+				
+			</div>
+
+		</div>
+	</div>
+
+  	<div th:replace="~{inclusions/Copyright :: Copy}"></div>
+
+</section>
+
+	<script>
+		function EnreV() {
+			document.getElementById("form").method="post";
+			document.getElementById("form").action="/Avehicule";
+			document.getElementById("form").submit();
+		}
+
+		function ModifV() {
+			document.getElementById("form").method="post";
+			document.getElementById("form").action = "/MFvehicule";
+			document.getElementById("form").submit();
+		}
+		
+		function EffacerV(){
+			
+			document.getElementById("Immatriculation").value="";
+			document.getElementById("Modele").value="";
+			document.getElementById("Marque").value="";
+			document.getElementById("Couleur").value="";
+		}
+		
+	</script>
+
+
+	<div th:replace="~{inclusions/Pied :: Pied}"></div>
+
+</body>
+</html>

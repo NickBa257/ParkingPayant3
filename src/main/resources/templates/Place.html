@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+ xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+ 
+<head>
+<title>Gestion des Places</title>
+<link rel="stylesheet" href="Css/style.css" />
+<!-- Boxicons CDN Link -->
+<link href="boxicons-master/css/boxicons.min.css" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+</head>
+
+<body>
+
+    <div th:replace="~{inclusions/BarLateral :: BarLateral} "></div>
+    
+    
+    
+<section class="home-section">
+
+	<nav>
+		<div class="sidebar-button">
+			<i class="bx bx-menu sidebarBtn"></i> <span class="dashboard">Place</span>
+		</div>
+
+		<div class="search-box">
+			<input id="recherche" type="text" placeholder="Recherche..." />
+		</div>
+
+		<div class="profile-details">
+			<!--<img src="images/profile.jpg" alt="">-->
+			<span class="admin_name"></span>
+		</div>
+	</nav>
+
+	<div class="home-content">
+		<div class="overview-boxes">
+			<div class="box">
+					<form id="form" th:object="${Place}">
+					
+					    <input type="hidden" th:field="*{id}">
+                       
+						<label for="Numero">Numero:</label> 
+						<input type="text" id="Numero" name="Numero" th:field="*{Numero}" required> 
+						
+						<label for="Longeur">Longeur:</label> 
+						<input type="text" id="Longeur" name="Longeur" th:field="*{Longeur}" required>
+						
+						<label for="Largeur">Largeur:</label> 
+						<input type="text" id="Largeur" name="Largeur" th:field="*{Largeur}" required> 			
+					 			
+					
+					   <label for="bloc">Est pour le bloc:</label> 
+						<select id="bloc" th:name="bloc">
+						   <option disabled selected>Choisissez</option>
+						   <option th:each="b:${tabBloc}" th:value="${b.id}" th:text="${b.Numero}+' pour '+${b.type.Designation}"></option>
+						</select>
+						
+                        <button onclick="EnreP()" type="button">Enregistrer</button>
+                        <button onclick="ModifP()" type="button">Modifier</button>
+                       
+					</form>
+				</div>
+
+			<div class="box">
+
+				<table class="mtable">
+					<thead>
+						<tr>
+							<th>#</th>
+							<th>Numero</th>
+							<th>Longueur</th>
+							<th>Largeur</th>
+							<th>Se trouve dans le Bloc</th>
+							<th>Actions</th>					
+						</tr>
+					</thead>
+
+
+					<tbody id="ResultsTableBody">
+						
+						<tr th:each="p:${tabPlace}">
+						
+						   <td th:text="${p.id}"></td>
+						   <td th:text="${p.Numero}"></td>
+						   <td th:text="${p.Longeur}"></td>
+						   <td th:text="${p.Largeur}"></td>
+						   <td th:text="${p.bloc.Numero}"></td>
+						   
+						   <td>
+						      <a th:href="@{/MIplace?(id=${p.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
+						      <a th:href="@{/Splace?(id=${p.id}) }" th:name="${p.Numero}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						   </td>
+						   
+						</tr>
+						
+					</tbody>
+
+				</table>
+				
+				
+			</div>
+
+		</div>
+	</div>
+
+  	<div th:replace="~{inclusions/Copyright :: Copy}"></div>
+
+</section>
+
+	<script>
+		function EnreP() {
+			document.getElementById("form").method="post";
+			document.getElementById("form").action="/Aplace";
+			document.getElementById("form").submit();
+		}
+
+		function ModifP() {
+			document.getElementById("form").method="post";
+			document.getElementById("form").action = "/MFplace";
+			document.getElementById("form").submit();
+		}
+	</script>
+
+
+	<div th:replace="~{inclusions/Pied :: Pied}"></div>
+
+</body>
+</html>
