@@ -39,6 +39,8 @@
 			<div class="box">
 					<form id="form" th:object="${Vehicule}">
 					
+					   <input type="hidden" th:field="*{id}">
+					
 						<label for="Immatriculation">Immatriculation:</label> 
 						<input type="text" id="Immatriculation" name="Immatriculation" th:field="*{Immatriculation}" required> 
 						
@@ -69,6 +71,7 @@
 				<table class="mtable">
 					<thead>
 						<tr>
+						    <th>#</th>
 							<th>Plaque</th>
 							<th>Modele</th>
 							<th>Marque</th>
@@ -83,6 +86,7 @@
 						
 						<tr th:each="v:${tabVehicule}">
 						
+						   <td th:text="${v.id}"></td>
 						   <td th:text="${v.Immatriculation}"></td>
 						   <td th:text="${v.Modele}"></td>
 						   <td th:text="${v.Marque}"></td>
@@ -90,8 +94,8 @@
 						   <td th:text="${v.type.Designation}"></td>
 						 
 						   <td>
-						      <a th:href="@{/MIvehicule?(id=${v.immatriculation}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
-						      <a th:href="@{/Svehicule?(id=${v.Immatriculation}) }" th:name="${v.Marque}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						      <a th:href="@{/MIvehicule?(id=${v.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
+						      <a th:href="@{/Svehicule?(id=${v.id}) }" th:name="${v.Marque}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
 						   </td>
 						   
 						</tr>

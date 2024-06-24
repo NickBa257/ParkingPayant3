@@ -60,9 +60,9 @@ public class VehiculeController {
 	
 	
 	@GetMapping("/MIvehicule")
-	public String MInitial(@RequestParam String id,Model model) {
+	public String MInitial(@RequestParam long id,Model model) {
 			    
-	    Vehicule v = vehiculerepo.findById(id).get();	    
+	    Vehicule v = vehiculerepo.findById(id).get();  
 
 		model.addAttribute("tabType", ListeType());
 		model.addAttribute("tabVehicule", ListeVehicule());
@@ -86,7 +86,7 @@ public class VehiculeController {
 	}
 	
 	@GetMapping("/Svehicule")
-	public String SupprimerVehicule(@RequestParam String id,Model model) {
+	public String SupprimerVehicule(@RequestParam long id,Model model) {
 		
 		model.addAttribute("tabVehicule", ListeVehicule());
 		model.addAttribute("tabType", ListeType());

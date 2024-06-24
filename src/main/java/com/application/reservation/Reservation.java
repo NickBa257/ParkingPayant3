@@ -1,47 +1,39 @@
 package com.application.reservation;
 
-import java.util.ArrayList;
-
-import com.application.paiement.Paiement;
-import com.application.place.Place;
+import com.application.abonnement.Abonnement;
 import com.application.vehicule.Vehicule;
 
-//@Entity
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
+@Entity
 public class Reservation {
 
-	//@Id
-	//@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
 	private String Date_Entree;
+	private String Date_Sortie;
+	private double Frais;
 
-	//@OneToMany
-	//@JoinColumn(name = "Immatriculation")
+	@ManyToOne
+	@JoinColumn(name = "idVehicule")
 	private Vehicule vehicule;
-
-	//@OneToMany
-	//@JoinColumn(name = "idPlace")
-	private Place place;
 	
-	//@ManyToOne
-	ArrayList<Paiement>tabPaiement = new ArrayList<>();
+	@ManyToOne
+	@JoinColumn(name = "idAbonnement")
+	private Abonnement abonnement;
+
 
 	public Reservation() {
 		super();
 	}
 
-	public Reservation(long id, String date_Entree, Vehicule vehicule, Place place) {
-		this.id = id;
-		Date_Entree = date_Entree;
-		this.vehicule = vehicule;
-		this.place = place;
-	}
-
-	public Reservation(String date_Entree, Vehicule vehicule, Place place) {
-		Date_Entree = date_Entree;
-		this.vehicule = vehicule;
-		this.place = place;
-	}
-
+	
 	public long getId() {
 		return id;
 	}
@@ -58,20 +50,5 @@ public class Reservation {
 		Date_Entree = date_Entree;
 	}
 
-	public Vehicule getVehicule() {
-		return vehicule;
-	}
-
-	public void setVehicule(Vehicule vehicule) {
-		this.vehicule = vehicule;
-	}
-
-	public Place getPlace() {
-		return place;
-	}
-
-	public void setPlace(Place place) {
-		this.place = place;
-	}
 
 }

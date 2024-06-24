@@ -2,7 +2,10 @@ package com.application.vehicule;
 
 import com.application.type.Type;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -11,6 +14,9 @@ import jakarta.persistence.ManyToOne;
 public class Vehicule {
 
 	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "idVehicule")
+	private long id;
 	private String Immatriculation;
 	private String Modele;
 	private String Marque;
@@ -24,13 +30,22 @@ public class Vehicule {
 		super();
 	}
 
-	public Vehicule(String immatriculation, String modele, String marque, String couleur, Type type) {
+	public Vehicule(long i, String immatriculation, String modele, String marque, String couleur, Type type) {
 		super();
+		this.id = i;
 		Immatriculation = immatriculation;
 		Modele = modele;
 		Marque = marque;
 		Couleur = couleur;
 		this.type = type;
+	}
+
+	public long getId() {
+		return id;
+	}
+
+	public void setId(long id) {
+		this.id = id;
 	}
 
 	public String getImmatriculation() {
@@ -71,6 +86,12 @@ public class Vehicule {
 
 	public void setModele(String modele) {
 		Modele = modele;
+	}
+
+	@Override
+	public String toString() {
+		return "Vehicule [id=" + id + ", Immatriculation=" + Immatriculation + ", Modele=" + Modele + ", Marque="
+				+ Marque + ", Couleur=" + Couleur + ", type=" + type + "]";
 	}
 
 }
