@@ -13,6 +13,8 @@ public class Groupe {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="idGroupe")
 	private int id;
+	
+	@Column(nullable=false)
 	private String Designation;
 	private String Description;
 

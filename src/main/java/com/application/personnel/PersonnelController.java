@@ -50,8 +50,6 @@ public class PersonnelController {
 	@PostMapping("/Apersonnel")
 	public String AjoutPersonnel(@ModelAttribute Personnel personnel, Model model) {
 
-		model.addAttribute("tabGroupe", ListeGroupe());
-		model.addAttribute("tabPersonnel", ListePersonnel());
 		personnelrepo.save(personnel);
 
 		return "redirect:/personnel";
@@ -74,11 +72,7 @@ public class PersonnelController {
 	
 	@PostMapping("/MFpersonnel")
 	public String MFinal(Model model,@ModelAttribute Personnel personnel) {
-		
-		model.addAttribute("tabPersonnel", ListePersonnel());
-		model.addAttribute("tabGroupe", ListeGroupe());
-		model.addAttribute("Personnel", new Personnel());
-		
+	
 		personnelrepo.save(personnel);
 	
 		return "redirect:/personnel";
@@ -86,11 +80,7 @@ public class PersonnelController {
 	
 	@GetMapping("/Spersonnel")
 	public String SupprimerPersonnel(@RequestParam int id,Model model) {
-		
-		model.addAttribute("tabPersonnel", ListePersonnel());
-		model.addAttribute("tabGroupe", ListeGroupe());
-		model.addAttribute("Personnel", new Personnel());
-		
+	
 		personnelrepo.deleteById(id);
 		
 		return "redirect:/personnel";

@@ -1,10 +1,118 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+ xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+ 
 <head>
-<meta charset="ISO-8859-1">
-<title>Insert title here</title>
+<title>Gestion des Abonnements</title>
+<link rel="stylesheet" href="Css/style.css" />
+<!-- Boxicons CDN Link -->
+<link href="boxicons-master/css/boxicons.min.css" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
 </head>
+
 <body>
+
+    <div th:replace="~{inclusions/BarLateral :: BarLateral} "></div>    
+    
+<section class="home-section">
+
+	<nav>
+		<div class="sidebar-button">
+			<i class="bx bx-menu sidebarBtn"></i> <span class="dashboard">Abonnement</span>
+		</div>
+
+		<div class="search-box">
+			<input id="recherche" type="text" placeholder="Recherche..." />
+		</div>
+
+		<div class="profile-details">
+			<!--<img src="images/profile.jpg" alt="">-->
+			<span class="admin_name"></span>
+		</div>
+	</nav>
+
+	<div class="home-content">
+		<div class="overview-boxes">
+			<div class="box">
+					<form id="form" th:object="${Abonnement}">
+					
+					    <input type="hidden" th:field="*{id}">
+                       
+						<label for="Numero">Numero:</label> 
+						<input type="text" id="Numero" name="Numero" th:field="*{Numero}" required> 
+					
+					
+					   <label for="type">Reserve pour:</label> 
+						<select id="type" th:name="type">
+						   <option disabled selected>Choisissez</option>
+						   <option th:each="t:${tabType}" th:value="${t.id}" th:text="${t.Designation}"></option>
+						</select>
+						
+                        <button onclick="EnreB()" type="button">Enregistrer</button>
+                        <button onclick="ModifB()" type="button">Modifier</button>
+                       
+					</form>
+				</div>
+
+			<div class="box">
+
+				<table class="mtable">
+					<thead>
+						<tr>
+							<th>#</th>
+							<th>Numero</th>			
+							<th>Reserve pour</th>
+							<th>Actions</th>					
+						</tr>
+					</thead>
+
+
+					<tbody id="ResultsTableBody">
+						
+						<tr th:each="b:${tabBloc}">
+						
+						   <td th:text="${b.id}"></td>
+						   <td th:text="${b.Numero}"></td>			   
+						   <td th:text="${b.type.Designation}"></td>
+						  
+						   <td>
+						      <a th:href="@{/Parking/MIbloc?(id=${b.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
+						      <a th:href="@{/Parking/Sbloc?(id=${b.id}) }" th:name="${b.Numero}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						   </td>
+						   
+						</tr>
+						
+					</tbody>
+
+				</table>
+				
+				
+			</div>
+
+		</div>
+	</div>
+
+  	<div th:replace="~{inclusions/Copyright :: Copy}"></div>
+
+</section>
+
+	<script>
+		function EnreB() {
+			document.getElementById("form").method="post";
+			document.getElementById("form").action="/Parking/Abloc";
+			document.getElementById("form").submit();
+		}
+
+		function ModifB() {
+			document.getElementById("form").method="post";
+			document.getElementById("form").action = "/Parking/MFbloc";
+			document.getElementById("form").submit();
+		}
+	</script>
+
+
+	<div th:replace="~{inclusions/Pied :: Pied}"></div>
 
 </body>
 </html>

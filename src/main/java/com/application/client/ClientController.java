@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletRequest;
 
 @Controller
 public class ClientController {
-	
+
 	@Autowired
 	ClientRepo clientrepo;
 
@@ -23,60 +23,61 @@ public class ClientController {
 	}
 
 	@GetMapping("/client")
-	public String pageclient(HttpServletRequest request,Model model) {
+	public String pageclient(HttpServletRequest request, Model model) {
 
 		model.addAttribute("Client", new Client());
 		model.addAttribute("tabClient", ListeClient());
-		model.addAttribute("Path",request.getRequestURI());
-		
-	
+		model.addAttribute("Path", request.getRequestURI());
+
 		return "Client";
 	}
 
 	@PostMapping("/Aclient")
 	public String Ajoutclient(@ModelAttribute Client client, Model model) {
 
-		model.addAttribute("tabclient", ListeClient());
-		clientrepo.save(client);
+		if (client.getNom().matches("null")) {
+			model.addAttribute("msg", "L'operation que vous demandez ne peut s'executer!");
+
+			System.out.println(1);
+
+		} else {
+			clientrepo.save(client);
+		}
 
 		return "redirect:/client";
 	}
-	
+
 	@GetMapping("/MIclient")
-	public String MInitial(@RequestParam int id,Model model) {
-		
-       Client c = clientrepo.findById(id).get();
-       
-       model.addAttribute("Client", c);
-       model.addAttribute("tabClient", ListeClient());
-        
+	public String MInitial(@RequestParam long id, Model model) {
+
+		Client c = clientrepo.findById(id).get();
+
+		model.addAttribute("Client", c);
+		model.addAttribute("tabClient", ListeClient());
+
 		return "Client";
 	}
-	
-	
+
 	@PostMapping("/MFclient")
-	public String MFinal(Model model,@ModelAttribute Client client) {
-		
-		model.addAttribute("Client", new Client());
-		model.addAttribute("tabClient", ListeClient());
-		
-		clientrepo.save(client);
-	
+	public String MFinal(Model model, @ModelAttribute Client client) {
+
+		if (client.getNom().matches("null")) {
+			model.addAttribute("msg", "L'operation que vous demandez ne peut s'executer!");
+
+			System.out.println(1);
+		} else {
+			clientrepo.save(client);
+		}
+
 		return "redirect:/client";
 	}
-	
+
 	@GetMapping("/Sclient")
-	public String Supprimerclient(@RequestParam int id,Model model) {
-		
-		model.addAttribute("Client", new Client());
-		model.addAttribute("tabClient", ListeClient());
+	public String Supprimerclient(@RequestParam long id, Model model) {
 		
 		clientrepo.deleteById(id);
-		
+
 		return "redirect:/client";
 	}
-	
-	
-
 
 }

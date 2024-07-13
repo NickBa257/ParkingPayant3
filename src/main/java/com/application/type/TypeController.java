@@ -37,7 +37,6 @@ public class TypeController {
 	@PostMapping("/Atype")
 	public String AjoutType(@ModelAttribute Type Type, Model model) {
 
-		model.addAttribute("tabType", ListeType());
 		typerepo.save(Type);
 
 		return "redirect:/type";
@@ -57,9 +56,6 @@ public class TypeController {
 	@PostMapping("/MFtype")
 	public String MFinal(Model model, @ModelAttribute Type Type) {
 
-		model.addAttribute("Type", new Type());
-		model.addAttribute("tabType", ListeType());
-
 		typerepo.save(Type);
 
 		return "redirect:/type";
@@ -67,9 +63,6 @@ public class TypeController {
 
 	@GetMapping("/Stype")
 	public String SupprimerType(@RequestParam int id, Model model) {
-
-		model.addAttribute("Type", new Type());
-		model.addAttribute("tabType", ListeType());
 
 		typerepo.deleteById(id);
 

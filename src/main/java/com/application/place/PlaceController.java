@@ -49,8 +49,7 @@ public class PlaceController {
 	@PostMapping("/Aplace")
 	public String AjoutPlace(@ModelAttribute Place Place, Model model) {
 
-		model.addAttribute("tabBloc", ListeBloc());
-		model.addAttribute("tabPlace", ListePlace());
+	
 		placerepo.save(Place);
 
 		return "redirect:/place";
@@ -74,10 +73,7 @@ public class PlaceController {
 	@PostMapping("/MFplace")
 	public String MFinal(Model model,@ModelAttribute Place Place) {
 		
-		model.addAttribute("tabPlace", ListePlace());
-		model.addAttribute("tabBloc", ListeBloc());
-		model.addAttribute("Place", new Place());
-		
+	
 		placerepo.save(Place);
 	
 		return "redirect:/place";
@@ -86,10 +82,7 @@ public class PlaceController {
 	@GetMapping("/Splace")
 	public String SupprimerPlace(@RequestParam int id,Model model) {
 		
-		model.addAttribute("tabPlace", ListePlace());
-		model.addAttribute("tabBloc", ListeBloc());
-		model.addAttribute("Place", new Place());
-		
+	
 		placerepo.deleteById(id);
 		
 		return "redirect:/place";

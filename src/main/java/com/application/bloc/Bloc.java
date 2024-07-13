@@ -9,7 +9,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Transient;
 
 @Entity
 public class Bloc {
@@ -18,13 +17,15 @@ public class Bloc {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "idBloc")
 	private int id;
+	
+	@Column(nullable=false)
 	private String Numero;
 	
-	@Transient
-	public int nbrePlace;
+	/*@Transient
+	public int nbrePlace; */
 
 	@ManyToOne
-	@JoinColumn(name = "idType")
+	@JoinColumn(name = "idType",nullable=false)
 	private Type type;
 
 	public Bloc(String numero, Type type) {
@@ -68,17 +69,17 @@ public class Bloc {
 		this.type = type;
 	}
 
-	public int getNbrePlace() {
+ /*	public int getNbrePlace() {
 		return nbrePlace;
 	}
 
 	public void setNbrePlace(int nbrePlace) {
 		this.nbrePlace = nbrePlace;
-	}
+	}  */
 
 	@Override
 	public String toString() {
-		return "Bloc [id=" + id + ", Numero=" + Numero + ", nbrePlace=" + nbrePlace + ", type=" + type + "]";
+		return "Bloc [id=" + id + ", Numero=" + Numero + " type=" + type + "]";
 	}
 
 	

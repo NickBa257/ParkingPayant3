@@ -13,7 +13,11 @@ public class Client {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="idClient")
 	private long id;
+	
+	@Column(nullable=false)
 	private String Nom;
+	
+	@Column(nullable=false)
 	private String Adresse;
 
 	public Client() {

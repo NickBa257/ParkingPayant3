@@ -41,11 +41,15 @@
 					
 					    <input type="hidden" th:field="*{id}">
                        
-						<label for="Designation">Désignation:</label> 
+						<label for="Designation">Désignation*:</label> 
 						<input type="text" id="Designation" name="Designation" th:field="*{Designation}" required> 
 						
-						<label for="Tarif_minute">Tarif par Minute:</label> 
+						<label for="Tarif_minute">Tarif par Minute*:</label> 
 						<input id="Tarif_minute" name="Tarif_minute" th:field="*{Tarif_minute}" required>
+						
+						<label for="Tarif_abonne">Tarif pour Abonnés*:</label> 
+						<input id="Tarif_abonne" name="Tarif_abonne" th:field="*{Tarif_abonne}" required>
+						
 
                         <button onclick="EnreT()" type="button">Enregistrer</button>
                         <button onclick="ModifT()" type="button">Modifier</button>
@@ -61,6 +65,7 @@
 							<th>#</th>
 							<th>Designation</th>
 							<th>Tarif par Minute</th>
+						    <th>Tarif pour Abonne</th>
 							<th>Actions</th>					
 						</tr>
 					</thead>
@@ -73,10 +78,11 @@
 						   <td th:text="${t.id}"></td>
 						   <td th:text="${t.Designation}"></td>
 						   <td th:text="${t.Tarif_minute}"></td>
+						   <td th:text="${t.Tarif_abonne}"></td>
 						   
 						   <td>
-						      <a th:href="@{/MItype?(id=${t.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
-						      <a th:href="@{/Stype?(id=${t.id}) }" th:name="${t.Designation}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						      <a th:href="@{/Parking/MItype?(id=${t.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
+						      <a th:href="@{/Parking/Stype?(id=${t.id}) }" th:name="${t.Designation}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
 						   </td>
 						   
 						</tr>
@@ -98,13 +104,13 @@
 	<script>
 		function EnreT() {
 			document.getElementById("form").method="post";
-			document.getElementById("form").action="/Atype";
+			document.getElementById("form").action="/Parking/Atype";
 			document.getElementById("form").submit();
 		}
 
 		function ModifT() {
 			document.getElementById("form").method="post";
-			document.getElementById("form").action = "/MFtype";
+			document.getElementById("form").action = "/Parking/MFtype";
 			document.getElementById("form").submit();
 		}
 	</script>

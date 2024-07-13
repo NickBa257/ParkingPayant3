@@ -13,9 +13,7 @@
 
 <body>
 
-    <div th:replace="~{inclusions/BarLateral :: BarLateral} "></div>
-    
-    
+    <div th:replace="~{inclusions/BarLateral :: BarLateral} "></div>    
     
 <section class="home-section">
 
@@ -41,11 +39,11 @@
 					
 					    <input type="hidden" th:field="*{id}">
                        
-						<label for="Numero">Numero:</label> 
+						<label for="Numero">Numero*:</label> 
 						<input type="text" id="Numero" name="Numero" th:field="*{Numero}" required> 
 					
 					
-					   <label for="type">Reserve pour:</label> 
+					   <label for="type">Reserve pour*:</label> 
 						<select id="type" th:name="type">
 						   <option disabled selected>Choisissez</option>
 						   <option th:each="t:${tabType}" th:value="${t.id}" th:text="${t.Designation}"></option>
@@ -65,7 +63,6 @@
 							<th>#</th>
 							<th>Numero</th>			
 							<th>Reserve pour</th>
-							<th>Nbres de Places Dispo</th>
 							<th>Actions</th>					
 						</tr>
 					</thead>
@@ -78,10 +75,10 @@
 						   <td th:text="${b.id}"></td>
 						   <td th:text="${b.Numero}"></td>			   
 						   <td th:text="${b.type.Designation}"></td>
-						   <td th:text="${b.nbrePlace}"></td>
+						  
 						   <td>
-						      <a th:href="@{/MIbloc?(id=${b.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
-						      <a th:href="@{/Sbloc?(id=${b.id}) }" th:name="${b.Numero}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						      <a th:href="@{/Parking/MIbloc?(id=${b.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
+						      <a th:href="@{/Parking/Sbloc?(id=${b.id}) }" th:name="${b.Numero}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
 						   </td>
 						   
 						</tr>
@@ -103,13 +100,13 @@
 	<script>
 		function EnreB() {
 			document.getElementById("form").method="post";
-			document.getElementById("form").action="/Abloc";
+			document.getElementById("form").action="/Parking/Abloc";
 			document.getElementById("form").submit();
 		}
 
 		function ModifB() {
 			document.getElementById("form").method="post";
-			document.getElementById("form").action = "/MFbloc";
+			document.getElementById("form").action = "/Parking/MFbloc";
 			document.getElementById("form").submit();
 		}
 	</script>

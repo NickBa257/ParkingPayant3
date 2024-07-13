@@ -17,13 +17,19 @@ public class Personnel {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="idPersonnel")
 	private int id;
+	
+	@Column(nullable=false)
 	private String Nom;
 	private String Adresse;
+	
+	@Column(nullable=false)
 	private String NU;
+	
+	@Column(nullable=false)
 	private String MDP;
 
 	@ManyToOne
-	@JoinColumn(name = "idGroupe")
+	@JoinColumn(name = "idGroupe",nullable=false)
 	private Groupe groupe;
 
 	public Personnel() {

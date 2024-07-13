@@ -17,12 +17,14 @@ public class Place {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "idPlace")
 	private int id;
+	
+	@Column(nullable=false)
 	private String Numero;
 	private double Longeur;
 	private double Largeur;
 
 	@ManyToOne
-	@JoinColumn(name = "idBloc")
+	@JoinColumn(name = "idBloc",nullable=false)
 	private Bloc bloc;
 
 	public Place() {

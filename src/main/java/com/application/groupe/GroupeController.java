@@ -30,14 +30,14 @@ public class GroupeController {
 		
 		model.addAttribute("Path",request.getRequestURI());
 		
-	
+
 		return "Groupe";
 	}
 
 	@PostMapping("/Agroupe")
 	public String AjoutGroupe(@ModelAttribute Groupe groupe, Model model) {
 
-		model.addAttribute("tabGroupe", ListeGroupe());
+		
 		grouperepo.save(groupe);
 
 		return "redirect:/groupe";
@@ -57,10 +57,7 @@ public class GroupeController {
 	
 	@PostMapping("/MFgroupe")
 	public String MFinal(Model model,@ModelAttribute Groupe groupe) {
-		
-		model.addAttribute("Groupe", new Groupe());
-		model.addAttribute("tabGroupe", ListeGroupe());
-		
+	
 		grouperepo.save(groupe);
 	
 		return "redirect:/groupe";
@@ -68,10 +65,7 @@ public class GroupeController {
 	
 	@GetMapping("/Sgroupe")
 	public String SupprimerGroupe(@RequestParam int id,Model model) {
-		
-		model.addAttribute("Groupe", new Groupe());
-		model.addAttribute("tabGroupe", ListeGroupe());
-		
+	
 		grouperepo.deleteById(id);
 		
 		return "redirect:/groupe";

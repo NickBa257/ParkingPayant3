@@ -39,21 +39,21 @@
 			<div class="box">
 					<form id="form" th:object="${Vehicule}">
 					
-					   <input type="hidden" th:field="*{id}">
+					   <input type="hidden" id="id" th:field="*{id}">
 					
-						<label for="Immatriculation">Immatriculation:</label> 
+						<label for="Immatriculation">Immatriculation*:</label> 
 						<input type="text" id="Immatriculation" name="Immatriculation" th:field="*{Immatriculation}" required> 
 						
-						<label for="Modele">Modele:</label> 
+						<label for="Modele">Modele*:</label> 
 						<input type="text" id="Modele" name="Modele" th:field="*{Modele}" required>
 						
-						<label for="Marque">Marque:</label> 
+						<label for="Marque">Marque*:</label> 
 						<input type="text" id="Marque" name="Marque" th:field="*{Marque}" required>
 						
 						<label for="Couleur">Couleur:</label> 
 						<input type="text" id="Couleur" name="Couleur" th:field="*{Couleur}" required>
 						
-						<label for="type">Est de type:</label> 
+						<label for="type">Est de type*:</label> 
 						
 						<select th:name="type">
 						   <option disabled selected>Choisissez</option>
@@ -94,8 +94,8 @@
 						   <td th:text="${v.type.Designation}"></td>
 						 
 						   <td>
-						      <a th:href="@{/MIvehicule?(id=${v.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
-						      <a th:href="@{/Svehicule?(id=${v.id}) }" th:name="${v.Marque}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						      <a th:href="@{/Parking/MIvehicule?(id=${v.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
+						      <a th:href="@{/Parking/Svehicule?(id=${v.id}) }" th:name="${v.Marque}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
 						   </td>
 						   
 						</tr>

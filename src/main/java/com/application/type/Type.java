@@ -11,28 +11,35 @@ public class Type {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name="idType")
+	@Column(name = "idType")
 	private int id;
-	private String Designation;
-	private double Tarif_minute;
-
 	
+	@Column(nullable=false)
+	private String Designation;
+	
+	@Column(nullable=false)
+	private double Tarif_minute;
+	
+	@Column(nullable=false)
+	private double Tarif_Abonnement;
 
 	public Type() {
-		super();
+
 	}
 
-	public Type(int id, String designation, double tarif_minute) {
+	public Type(int id, String designation, double tarif_minute, double tarif_Abonnement) {
 		super();
 		this.id = id;
 		Designation = designation;
 		Tarif_minute = tarif_minute;
+		Tarif_Abonnement = tarif_Abonnement;
 	}
 
-	public Type(String designation, double tarif_minute) {
+	public Type(String designation, double tarif_minute, double tarif_Abonnement) {
 		super();
 		Designation = designation;
 		Tarif_minute = tarif_minute;
+		Tarif_Abonnement = tarif_Abonnement;
 	}
 
 	public int getId() {
@@ -59,5 +66,12 @@ public class Type {
 		Tarif_minute = tarif_minute;
 	}
 
+	public double getTarif_Abonnement() {
+		return Tarif_Abonnement;
+	}
+
+	public void setTarif_Abonnement(double tarif_Abonnement) {
+		Tarif_Abonnement = tarif_Abonnement;
+	}
 
 }

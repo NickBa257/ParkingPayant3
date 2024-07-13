@@ -51,8 +51,6 @@ public class VehiculeController {
 	@PostMapping("/Avehicule")
 	public String AjoutVehicule(@ModelAttribute Vehicule Vehicule, Model model) {
 
-		model.addAttribute("tabType", ListeType());
-		model.addAttribute("tabVehicule", ListeVehicule());
 		vehiculerepo.save(Vehicule);
 
 		return "redirect:/vehicule";
@@ -75,11 +73,7 @@ public class VehiculeController {
 	
 	@PostMapping("/MFvehicule")
 	public String MFinal(Model model,@ModelAttribute Vehicule Vehicule) {
-		
-		model.addAttribute("tabVehicule", ListeVehicule());
-		model.addAttribute("tabType", ListeType());
-		model.addAttribute("Vehicule", new Vehicule());
-		
+	
 		vehiculerepo.save(Vehicule);
 	
 		return "redirect:/vehicule";
@@ -87,11 +81,7 @@ public class VehiculeController {
 	
 	@GetMapping("/Svehicule")
 	public String SupprimerVehicule(@RequestParam long id,Model model) {
-		
-		model.addAttribute("tabVehicule", ListeVehicule());
-		model.addAttribute("tabType", ListeType());
-		model.addAttribute("Vehicule", new Vehicule());
-		
+	
 		vehiculerepo.deleteById(id);
 		
 		return "redirect:/vehicule";

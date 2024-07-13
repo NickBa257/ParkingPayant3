@@ -41,7 +41,7 @@
 					
 					    <input type="hidden" th:field="*{id}">
                        
-						<label for="Numero">Numero:</label> 
+						<label for="Numero">Numero*:</label> 
 						<input type="text" id="Numero" name="Numero" th:field="*{Numero}" required> 
 						
 						<label for="Longeur">Longeur:</label> 
@@ -51,7 +51,7 @@
 						<input type="text" id="Largeur" name="Largeur" th:field="*{Largeur}" required> 			
 					 			
 					
-					   <label for="bloc">Est pour le bloc:</label> 
+					   <label for="bloc">Est pour le bloc*:</label> 
 						<select id="bloc" th:name="bloc">
 						   <option disabled selected>Choisissez</option>
 						   <option th:each="b:${tabBloc}" th:value="${b.id}" th:text="${b.Numero}+' pour '+${b.type.Designation}"></option>
@@ -89,8 +89,8 @@
 						   <td th:text="${p.bloc.Numero}"></td>
 						   
 						   <td>
-						      <a th:href="@{/MIplace?(id=${p.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
-						      <a th:href="@{/Splace?(id=${p.id}) }" th:name="${p.Numero}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						      <a th:href="@{/Parking/MIplace?(id=${p.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
+						      <a th:href="@{/Parking/Splace?(id=${p.id}) }" th:name="${p.Numero}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
 						   </td>
 						   
 						</tr>
@@ -112,13 +112,13 @@
 	<script>
 		function EnreP() {
 			document.getElementById("form").method="post";
-			document.getElementById("form").action="/Aplace";
+			document.getElementById("form").action="/Parking/Aplace";
 			document.getElementById("form").submit();
 		}
 
 		function ModifP() {
 			document.getElementById("form").method="post";
-			document.getElementById("form").action = "/MFplace";
+			document.getElementById("form").action = "/Parking/MFplace";
 			document.getElementById("form").submit();
 		}
 	</script>

@@ -9,7 +9,7 @@ import jakarta.servlet.http.HttpServletRequest;
 @Controller
 public class Accueil {
 
-	@GetMapping({ "/Parking", "/home" })
+	@GetMapping({"/home","/"})
 	public String maison(HttpServletRequest request,Model model) {
 		
 		model.addAttribute("Path",request.getRequestURI());

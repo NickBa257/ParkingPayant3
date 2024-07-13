@@ -17,22 +17,38 @@ public class Vehicule {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "idVehicule")
 	private long id;
+
+	@Column(nullable=false,unique = true)
 	private String Immatriculation;
+	
+	@Column(nullable=false)
 	private String Modele;
+	
+	@Column(nullable=false)
 	private String Marque;
+	
 	private String Couleur;
 
 	@ManyToOne
-	@JoinColumn(name = "idType")
+	@JoinColumn(name = "idType",nullable=false)
 	private Type type;
 
 	public Vehicule() {
 		super();
 	}
 
-	public Vehicule(long i, String immatriculation, String modele, String marque, String couleur, Type type) {
+	public Vehicule(String immatriculation, String modele, String marque, String couleur, Type type) {
 		super();
-		this.id = i;
+		Immatriculation = immatriculation;
+		Modele = modele;
+		Marque = marque;
+		Couleur = couleur;
+		this.type = type;
+	}
+
+	public Vehicule(long id, String immatriculation, String modele, String marque, String couleur, Type type) {
+		super();
+		this.id = id;
 		Immatriculation = immatriculation;
 		Modele = modele;
 		Marque = marque;
