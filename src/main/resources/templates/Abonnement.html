@@ -33,9 +33,12 @@
 	</nav>
 
 	<div class="home-content">
+	
 		<div class="overview-boxes">
-			<div class="box">
-					<form id="form" th:object="${Abonnement}">
+	
+			    <div class="box">
+			      
+					  <form id="form" th:object="${Abonnement}">
 					
 					    <input type="hidden" th:field="*{id}">
                        
@@ -46,18 +49,77 @@
 					   <label for="type">Le Vehicule:</label> 
 					   <input type="text" id="vehicule" name="vehicule" th:field="*{vehicule}" required> 
 					   
-					   <div>
-					   
-					   </div>
-						
                         <button onclick="EnreA()" type="button">Enregistrer</button>
                         <button onclick="ModifA()" type="button">Modifier</button>
                        
-					</form>
+					   </form>
+				
+				 </div>
+		 	
+		
+			    <div class="box">
+			    
+                   	 <div style="display:inline-block;">			       
+				      <form th:action="@{/RechercheC}" th:method="get">
+	                      <label>Nom du client:</label><input type="search" name="clientRe">
+	                     <button type="submit">rechercher</button>
+	                  </form>   
+	                 </div>            
+	                 
+	                <div style="display:inline-block;">
+				    <table>
+				        <tr>
+				           <th>Nom</th>
+				           <th>Adresse</th>
+				        </tr>
+				        
+				        <tr th:each="c:${tabClient}">
+				           <td th:text="${c.Nom}"></td>
+				           <td th:text="${c.Adresse}"></td>
+				           <td> <a onclick="selectClient(this)" href="#">click</a> </td>
+				        </tr>
+				     </table>     
+				     </div>
+	            </div>
+			
+	             
+	         
+			    <div class="box">
+			      	
+			      	 <div style="display:inline-block;">
+				        <form th:action="@{/RechercheV}" th:method="get">
+	
+	                      <label>Plaque du vehicule:</label><input type="search" name="vehiculeRe">
+	                      <button type="submit">rechercher</button>
+	                   </form>              
+	                 </div>
+	                 
+	                   
+	                <div style="display:inline-block;">
+				    <table>
+				        <tr>
+				           <th>Plaque</th>
+				           <th>Modele</th>
+				           <th>Type</th>
+				        </tr>	        
+				        <tr th:each="v:${tabVehicule}">
+				           <td th:text="${v.Immatriculation}"></td>
+				           <td th:text="${v.Modele}"></td>
+				           <td th:text="${v.type.Designation}"></td>
+				           <td> <a onclick="selectPlaque(this)" href="#">click</a> </td>
+				        </tr>
+				     
+				    </table>
+				    </div>
+	          
 				</div>
+		 	</div>
 
-			<div class="box">
-
+			 <div class="overview-boxes">
+	
+			    <div class="box">
+			       <div class="right-side">
+			       
 				<table class="mtable">
 					<thead>
 						<tr>
@@ -85,18 +147,16 @@
 						   <td>
 						      <a th:href="@{/MIabonnement?(id=${a.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
 						      <a th:href="@{/Sabonnement?(id=${a.id}) }" th:name="${a.Numero}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
-						   </td>
-						   
+						   </td>   
 						</tr>
-						
 					</tbody>
-
-				</table>
-				
-				
-			</div>
-
+				</table>	
+			  </div>
 		</div>
+		 	</div>
+	
+		
+		
 	</div>
 
   	<div th:replace="~{inclusions/Copyright :: Copy}"></div>
@@ -106,15 +166,26 @@
 	<script>
 		function EnreB() {
 			document.getElementById("form").method="post";
-			document.getElementById("form").action="/Aabonnement";
+			document.getElementById("form").action="/Parking/Aabonnement";
 			document.getElementById("form").submit();
 		}
 
 		function ModifB() {
 			document.getElementById("form").method="post";
-			document.getElementById("form").action = "/MFabonnement";
+			document.getElementById("form").action = "/Parking/MFabonnement";
 			document.getElementById("form").submit();
 		}
+		
+		function selectClient(element){ 		
+			var selectionC= element.id;		
+			document.getElementById("client").value=selectionC;	
+		}
+		
+		function selectPlaque(element){ 
+			var selectionV= element.id;			
+			document.getElementById("vehicule").value=selectionV;		
+		}
+		
 	</script>
 
 

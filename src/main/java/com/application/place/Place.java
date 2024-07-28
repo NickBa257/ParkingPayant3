@@ -18,7 +18,7 @@ public class Place {
 	@Column(name = "idPlace")
 	private int id;
 	
-	@Column(nullable=false)
+	@Column(nullable=false,unique=true)
 	private String Numero;
 	private double Longeur;
 	private double Largeur;

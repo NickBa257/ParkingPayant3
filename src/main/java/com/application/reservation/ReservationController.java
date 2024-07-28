@@ -10,10 +10,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import com.application.reservation.Reservation;
-import com.application.reservation.ReservationRepo;
-import com.application.client.Client;
-import com.application.client.ClientRepo;
+import com.application.abonnement.Abonnement;
+import com.application.abonnement.AbonnementRepo;
 import com.application.vehicule.Vehicule;
 import com.application.vehicule.VehiculeRepo;
 
@@ -21,13 +19,12 @@ import jakarta.servlet.http.HttpServletRequest;
 
 @Controller
 public class ReservationController {
-
 	
 	@Autowired
 	ReservationRepo reservationrepo;
 
 	@Autowired
-	ClientRepo clientrepo;
+	AbonnementRepo abonnementrepo;
 
 	@Autowired
 	VehiculeRepo vehiculerepo;
@@ -36,8 +33,8 @@ public class ReservationController {
 		return (ArrayList<Reservation>) reservationrepo.findAll();
 	}
 
-	public ArrayList<Client> ListeClient() {
-		return (ArrayList<Client>) clientrepo.findAll();
+	public ArrayList<Abonnement> ListeAbonne() {
+		return (ArrayList<Abonnement>) abonnementrepo.findAll();
 	}
 
 	public ArrayList<Vehicule> ListeVehicule() {
@@ -49,7 +46,7 @@ public class ReservationController {
 
 		model.addAttribute("tabReservation", ListeReservation());
 		model.addAttribute("Reservation", new Reservation());
-		model.addAttribute("client", new Client());
+		model.addAttribute("Abonnement", new Abonnement());
 		model.addAttribute("vehicule", new Vehicule());
 
 		model.addAttribute("Path", request.getRequestURI());
@@ -64,23 +61,23 @@ public class ReservationController {
 	}
 
 	@GetMapping("/MIreservation")
-	public String MInitial(@RequestParam long id, Model model) {
+	public String MInitial(@RequestParam long id, Model model,HttpServletRequest request) {
 
-		Reservation a = reservationrepo.findById(id).get();
+		Reservation r = reservationrepo.findById(id).get();
 
 		model.addAttribute("tabReservation", ListeReservation());
-		model.addAttribute("Reservation", a);
-		model.addAttribute("client", new Client());
+		model.addAttribute("Reservation",r);
+		model.addAttribute("Abonnement", new Abonnement());
 		model.addAttribute("vehicule", new Vehicule());
+
+		model.addAttribute("Path", request.getRequestURI());
 
 		return "Reservation";
 	}
 
 	@PostMapping("/MFreservation")
 	public String MFinal(Model model, @ModelAttribute Reservation Reservation) {
-
 		reservationrepo.save(Reservation);
-
 		return "redirect:/reservation";
 	}
 

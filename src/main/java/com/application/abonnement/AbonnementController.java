@@ -46,8 +46,8 @@ public class AbonnementController {
 
 		model.addAttribute("tabAbonnement", ListeAbonnement());
 		model.addAttribute("Abonnement", new Abonnement());
-		model.addAttribute("client", new Client());
-		model.addAttribute("vehicule", new Vehicule());
+		model.addAttribute("tabClient",ListeClient() );
+		model.addAttribute("tabVehicule",ListeVehicule() );
 
 		model.addAttribute("Path", request.getRequestURI());
 
@@ -67,8 +67,8 @@ public class AbonnementController {
 
 		model.addAttribute("tabAbonnement", ListeAbonnement());
 		model.addAttribute("Abonnement", a);
-		model.addAttribute("client", new Client());
-		model.addAttribute("vehicule", new Vehicule());
+		model.addAttribute("tabClient",ListeClient() );
+		model.addAttribute("tabVehicule",ListeVehicule() );
 
 		return "Abonnement";
 	}
