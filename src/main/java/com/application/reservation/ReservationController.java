@@ -1,12 +1,13 @@
 package com.application.reservation;
 
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.concurrent.TimeUnit;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -15,11 +16,9 @@ import com.application.abonnement.AbonnementRepo;
 import com.application.vehicule.Vehicule;
 import com.application.vehicule.VehiculeRepo;
 
-import jakarta.servlet.http.HttpServletRequest;
-
 @Controller
 public class ReservationController {
-	
+
 	@Autowired
 	ReservationRepo reservationrepo;
 
@@ -42,50 +41,72 @@ public class ReservationController {
 	}
 
 	@GetMapping("/reservation")
-	public String pageReservation(Model model, HttpServletRequest request) {
+	public String pageReservation(Model model) {
 
 		model.addAttribute("tabReservation", ListeReservation());
-		model.addAttribute("Reservation", new Reservation());
-		model.addAttribute("Abonnement", new Abonnement());
-		model.addAttribute("vehicule", new Vehicule());
-
-		model.addAttribute("Path", request.getRequestURI());
+		model.addAttribute("tabVehicule", ListeVehicule());
 
 		return "Reservation";
 	}
 
 	@PostMapping("/Areservation")
-	public String AjoutReservation(@ModelAttribute Reservation Reservation, Model model) {
-		reservationrepo.save(Reservation);
+	public String AjoutReservation(@RequestParam("vehicule") String nV) {
+
+		Reservation r = null;
+
+		Vehicule v = vehiculerepo.ChercherParImmatriculation(nV);
+
+		if (v == null) {
+			return "redirect:/reservation";
+		}
+
+		Abonnement a = abonnementrepo.RechercheVoiture(v.getId());
+
+		if (a != null) {
+			r = new Reservation();
+			r.setAbonnement(a);
+
+			reservationrepo.save(r);
+
+		} else {
+			r = new Reservation(v);
+			reservationrepo.save(r);
+		}
 		return "redirect:/reservation";
 	}
 
-	@GetMapping("/MIreservation")
-	public String MInitial(@RequestParam long id, Model model,HttpServletRequest request) {
+	@GetMapping("/Payreservation")
+	public String Payement(@RequestParam long id) {
 
 		Reservation r = reservationrepo.findById(id).get();
+		
+		if(r.getFrais()==0) {
+			
+			r.setDate_Sortie(new Date());
+			
+			long TempsEcoulesMilli = (r.getDate_Sortie().getTime()) - (r.getDate_Entree().getTime());
 
-		model.addAttribute("tabReservation", ListeReservation());
-		model.addAttribute("Reservation",r);
-		model.addAttribute("Abonnement", new Abonnement());
-		model.addAttribute("vehicule", new Vehicule());
+			long TempsEcouleMinutes = TimeUnit.MILLISECONDS.toMinutes(TempsEcoulesMilli);
+			
+			System.out.println(TempsEcouleMinutes);
+			
+			double Frais = 0;
+			
+			if (r.getAbonnement() != null) {
+				
+				Frais = r.getAbonnement().getVehicule().getType().getTarif_Abonne()*TempsEcouleMinutes;
+				r.setFrais(Frais);
+				
+			} else {
+				
+				Frais = r.getVehicule().getType().getTarif_minute()*TempsEcouleMinutes;
+				r.setFrais(Frais);
+			}
 
-		model.addAttribute("Path", request.getRequestURI());
-
-		return "Reservation";
-	}
-
-	@PostMapping("/MFreservation")
-	public String MFinal(Model model, @ModelAttribute Reservation Reservation) {
-		reservationrepo.save(Reservation);
+			reservationrepo.save(r);
+		}
+	
 		return "redirect:/reservation";
 	}
 
-	@GetMapping("/Sreservation")
-	public String SupprimerReservation(@RequestParam long id, Model model) {
-
-		reservationrepo.deleteById(id);
-
-		return "redirect:/reservation";
-	}
 }

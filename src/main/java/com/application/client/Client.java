@@ -61,4 +61,9 @@ public class Client {
 		Adresse = adresse;
 	}
 
+	@Override
+	public String toString() {
+		return "Client [id=" + id + ", Nom=" + Nom + ", Adresse=" + Adresse + "]";
+	}
+
 }

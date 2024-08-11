@@ -1,20 +1,61 @@
 package com.application;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
-import jakarta.servlet.http.HttpServletRequest;
+import com.application.personnel.Personnel;
+
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class Accueil {
 
-	@GetMapping({"/home","/"})
-	public String maison(HttpServletRequest request,Model model) {
-		
-		model.addAttribute("Path",request.getRequestURI());
-		
-		return "Home";
+	@Autowired
+	Authentification auth;
+
+	@Autowired
+	HttpSession session;
+
+	@GetMapping({ "/home", "/" })
+	public String maison(Model model) {
+		return "PageConnection";
+	}
+
+	@GetMapping("/SessionT")
+	public String SessionTermine(@RequestParam String message, Model model) {
+
+		model.addAttribute("message", message);
+
+		return "PageConnection";
+	}
+
+	@PostMapping("/Connect")
+	public String connect(@RequestParam("NU") String nu, @RequestParam("MDP") String mdp, Model model) {
+
+		Personnel p = auth.connect(nu, mdp);
+
+		if (p != null) {
+			session.setAttribute("Personnel", p);
+			return "Home";
+		}
+
+		model.addAttribute("message", "Nom d'utilisateur ou Mot de Passe incorrect!");
+
+		return "PageConnection";
+	}
+
+	@GetMapping("/Deconnection")
+	public String Deconnect() {
+
+		if (session.getAttribute("Personnel") instanceof Personnel) {
+			session.invalidate();
+		}
+
+		return "redirect:/home";
 	}
 
 }

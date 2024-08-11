@@ -13,8 +13,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.application.bloc.Bloc;
 import com.application.bloc.BlocRepo;
 
-import jakarta.servlet.http.HttpServletRequest;
-
 @Controller
 public class PlaceController {
 
@@ -35,14 +33,13 @@ public class PlaceController {
 	
 
 	@GetMapping("/place")
-	public String pagePlace(HttpServletRequest request,Model model) {
+	public String pagePlace(Model model) {
 
 		model.addAttribute("tabBloc", ListeBloc());
 		model.addAttribute("tabPlace", ListePlace());
 		model.addAttribute("Place", new Place());
 
-		model.addAttribute("Path",request.getRequestURI());
-		
+	
 		return "Place";
 	}
 

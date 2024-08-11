@@ -3,7 +3,7 @@
  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
  
 <head>
-<title>Gestion des Abonnements</title>
+<title>Gestion des Reservations</title>
 <link rel="stylesheet" href="Css/style.css" />
 <!-- Boxicons CDN Link -->
 <link href="boxicons-master/css/boxicons.min.css" rel="stylesheet" />
@@ -19,7 +19,7 @@
 
 	<nav>
 		<div class="sidebar-button">
-			<i class="bx bx-menu sidebarBtn"></i> <span class="dashboard">Abonnement</span>
+			<i class="bx bx-menu sidebarBtn"></i> <span class="dashboard">Reservation</span>
 		</div>
 
 		<div class="search-box">
@@ -33,36 +33,63 @@
 	</nav>
 
 	<div class="home-content">
+	
 		<div class="overview-boxes">
 			<div class="box">
-					<form id="form" th:object="${Abonnement}">
+					<form id="form">
 					
-					    <input type="hidden" th:field="*{id}">
-                       
-						<label for="Numero">Numero:</label> 
-						<input type="text" id="Numero" name="Numero" th:field="*{Numero}" required> 
-					
-					
-					   <label for="type">Reserve pour:</label> 
-						<select id="type" th:name="type">
-						   <option disabled selected>Choisissez</option>
-						   <option th:each="t:${tabType}" th:value="${t.id}" th:text="${t.Designation}"></option>
-						</select>
+						<label for="vehicule">Vehicule*:</label> 
+						<input type="text" id="vehicule" name="vehicule" required> 									
 						
-                        <button onclick="EnreB()" type="button">Enregistrer</button>
-                        <button onclick="ModifB()" type="button">Modifier</button>
-                       
+                        <button onclick="EnreR()" type="button">Enregistrer</button>
+                      
 					</form>
 				</div>
-
-			<div class="box">
+				
+				      
+			    <div class="box">
+			      	
+			      	 <div>
+				        <form th:action="@{/RechercheV}" th:method="get">
+	
+	                      <label>Plaque du vehicule:</label><input type="search" name="vehiculeRe">
+	                      <button type="submit">rechercher</button>
+	                   </form>              
+	                 </div>
+	                 
+	                   
+	                <div>
+				    <table>
+				        <tr>
+				           <th>Plaque</th>
+				           <th>Modele</th>
+				           <th>Type</th>
+				        </tr>	        
+				        <tr th:each="v:${tabVehicule}">
+				           <td th:text="${v.Immatriculation}"></td>
+				           <td th:text="${v.Modele}"></td>
+				           <td th:text="${v.type.Designation}"></td>
+				           <td> <a onclick="selectPlaque(this)" href="#" th:data-nom="${v.Immatriculation}">click</a> </td>
+				        </tr>
+				     
+				    </table>
+				    </div>	          
+				</div>				
+		</div>
+				
+	     <div class="overview-boxes">
+			  <div class="box">
 
 				<table class="mtable">
 					<thead>
 						<tr>
 							<th>#</th>
-							<th>Numero</th>			
-							<th>Reserve pour</th>
+							<th>Date d'Entree</th>			
+							<th>Date de Sortie</th>
+							<th>Frais</th>
+							<th>Modele</th>
+							<th>Plaque</th>
+							<th>Statut d'Abonnement</th>
 							<th>Actions</th>					
 						</tr>
 					</thead>
@@ -70,27 +97,53 @@
 
 					<tbody id="ResultsTableBody">
 						
-						<tr th:each="b:${tabBloc}">
+						<tr th:each="r:${tabReservation}">
 						
-						   <td th:text="${b.id}"></td>
-						   <td th:text="${b.Numero}"></td>			   
-						   <td th:text="${b.type.Designation}"></td>
+						   <td th:text="${r.id}"></td>
+						   <td th:text="${r.Date_Entree}"></td>			   
+						   <td th:text="${r.Date_Sortie}"></td>
+						   <td th:text="${r.Frais}"></td>
+						   
 						  
+						   <td th:if="${r.vehicule}!=null" th:text="${r.vehicule.Modele}"></td>
+						   <td th:if="${r.vehicule}==null" th:text="${r.abonnement.vehicule.Modele}"></td>
+						   
+						   
+						   <td th:if="${r.vehicule}!=null" th:text="${r.vehicule.Immatriculation}"></td>
+						   <td th:if="${r.vehicule}==null" th:text="${r.abonnement.vehicule.Immatriculation}"></td>
+						   
+						   
+						   <td th:if="${r.abonnement}!=null" th:text="${r.abonnement.Etat}"></td>
+						   <td th:if="${r.abonnement}==null">false</td>
+						   
+						   
 						   <td>
-						      <a th:href="@{/MIbloc?(id=${b.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
-						      <a th:href="@{/Sbloc?(id=${b.id}) }" th:name="${b.Numero}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						      <a th:href="@{/Printreservation?(id=${r.id}) }"> <i class='bx bxs-printer'></i></a>&nbsp;&nbsp;
+						      <a th:href="@{/Payreservation?(id=${r.id}) }"> <i class='bx bxs-cash'></i>Payer</a>
 						   </td>
 						   
 						</tr>
+						
 						
 					</tbody>
 
 				</table>
 				
+				<div class="lien_pg">
+					
+					<a class="link_pg"> <i class="bx bx-chevron-left"> </i> </a>
+
+					<a href="#" class="link_pg"><span style="font-weight: bold">1</span></a>
+
+					<a class="link_pg"> <i class="bx bx-chevron-right"> </i> </a>
+
+				</div>
+				
 				
 			</div>
 
 		</div>
+		
 	</div>
 
   	<div th:replace="~{inclusions/Copyright :: Copy}"></div>
@@ -98,16 +151,15 @@
 </section>
 
 	<script>
-		function EnreB() {
+		function EnreR() {
 			document.getElementById("form").method="post";
-			document.getElementById("form").action="/Parking/Abloc";
+			document.getElementById("form").action="/Parking/Areservation";
 			document.getElementById("form").submit();
 		}
 
-		function ModifB() {
-			document.getElementById("form").method="post";
-			document.getElementById("form").action = "/Parking/MFbloc";
-			document.getElementById("form").submit();
+		function selectPlaque(element){ 
+			var selectionV= element.getAttribute("data-nom");			
+			document.getElementById("vehicule").value=selectionV;		
 		}
 	</script>
 

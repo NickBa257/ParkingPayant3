@@ -24,14 +24,15 @@ public class Abonnement {
 	private long id;
 
 	@ManyToOne
-	@JoinColumn(name = "idVehicule")
+	@JoinColumn(name = "idVehicule",nullable=false)
 	private Vehicule vehicule;
 
 	@ManyToOne
-	@JoinColumn(name = "idClient")
+	@JoinColumn(name = "idClient",nullable=false)
 	private Client client;
 
 	@DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
+	@Column(nullable=false)
 	private Date Date;
 	
 	private boolean Etat;
@@ -40,18 +41,18 @@ public class Abonnement {
 		super();
 	}
 
-	public Abonnement(Vehicule vehicule, Client client, Date date) {
+	public Abonnement(Vehicule vehicule, Client client) {
 		this.vehicule = vehicule;
 		this.client = client;
-		this.Date = date;
+		this.Date = new Date();
 		Etat = true;
 	}
 
-	public Abonnement(long id, Vehicule vehicule, Client client, Date date) {
+	public Abonnement(long id, Vehicule vehicule, Client client) {
 		this.id = id;
 		this.vehicule = vehicule;
 		this.client = client;
-		this.Date = date;
+		this.Date = new Date();
 		Etat = true;
 	}
 

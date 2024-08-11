@@ -10,8 +10,6 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import jakarta.servlet.http.HttpServletRequest;
-
 @Controller
 public class TypeController {
 
@@ -23,14 +21,11 @@ public class TypeController {
 	}
 
 	@GetMapping("/type")
-	public String pageType(HttpServletRequest request,Model model) {
+	public String pageType(Model model) {
 
 		model.addAttribute("Type", new Type());
 		model.addAttribute("tabType", ListeType());
 		
-		model.addAttribute("Path",request.getRequestURI());
-		
-
 		return "Type";
 	}
 

@@ -35,13 +35,11 @@ public class PersonnelController {
 	
 
 	@GetMapping("/personnel")
-	public String pagePersonnel(HttpServletRequest request,Model model) {
+	public String pagePersonnel(Model model) {
 
 		model.addAttribute("tabGroupe", ListeGroupe());
 		model.addAttribute("tabPersonnel", ListePersonnel());
 		model.addAttribute("Personnel", new Personnel());
-		
-		model.addAttribute("Path",request.getRequestURI());
 		
 
 		return "Personnel";

@@ -73,15 +73,13 @@ public class BlocController {
 	 */
 
 	@GetMapping("/bloc")
-	public String pageBloc(HttpServletRequest request, Model model) {
+	public String pageBloc(Model model) {
 
 		model.addAttribute("tabType", ListeType());
 
 		model.addAttribute("Bloc", new Bloc());
 		
 		model.addAttribute("tabBloc", ListeBloc());
-
-		model.addAttribute("Path", request.getRequestURI());
 
 		return "Bloc";
 	}

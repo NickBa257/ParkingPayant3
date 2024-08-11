@@ -36,6 +36,7 @@
 
 	<div class="home-content">
 		<div class="overview-boxes">
+		
 			<div class="box">
 					<form id="form" th:object="${Client}">
 					
@@ -49,7 +50,7 @@
 						
 					
                         <button onclick="EnreC()" type="button">Enregistrer</button>
-                        <button onclick="ModifC()" type="button">Modifier</button>
+                        <button th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" onclick="ModifC()" type="button">Modifier</button>
                        
 					</form>
 				</div>
@@ -62,7 +63,7 @@
 							<th>#</th>
 							<th>Nom</th>
 							<th>Adresse</th>
-							<th>Actions</th>					
+							<th th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" >Actions</th>					
 						</tr>
 					</thead>
 
@@ -75,7 +76,7 @@
 						   <td th:text="${c.Nom}"></td>
 						   <td th:text="${c.Adresse}"></td>
 						   
-						   <td>
+						   <td th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" >
 						      <a th:href="@{/MIclient?(id=${c.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
 						      <a th:href="@{/Sclient?(id=${c.id}) }" th:name="${c.Nom}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
 						   </td>
@@ -85,9 +86,25 @@
 					</tbody>
 
 				</table>
-				
-				
-			</div>
+
+					<div class="lien_pg">
+						
+						<a th:if="${currentPage > 0}"
+							th:href="@{/client(page=${currentPage-1}, size=${size})}">
+							<i class="bx bx-chevron-left"></i>
+						</a>
+
+						
+						<span th:text="${(currentPage+1)}"></span>
+						
+					
+						<a th:if="${currentPage < totalPages - 1}"
+							th:href="@{/client(page=${currentPage+1}, size=${size})}">
+							<i class="bx bx-chevron-right"></i>
+						</a>
+					</div>
+
+				</div>
 
 		</div>
 	</div>

@@ -103,4 +103,10 @@ public class Personnel {
 		this.groupe = groupe;
 	}
 
+	@Override
+	public String toString() {
+		return "Personnel [id=" + id + ", Nom=" + Nom + ", Adresse=" + Adresse + ", NU=" + NU + ", MDP=" + MDP
+				+ ", groupe=" + groupe + "]";
+	}
+
 }

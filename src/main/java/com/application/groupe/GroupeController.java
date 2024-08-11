@@ -23,13 +23,10 @@ public class GroupeController {
 	}
 
 	@GetMapping("/groupe")
-	public String pageGroupe(HttpServletRequest request,Model model) {
+	public String pageGroupe(Model model) {
 
 		model.addAttribute("Groupe", new Groupe());
 		model.addAttribute("tabGroupe", ListeGroupe());
-		
-		model.addAttribute("Path",request.getRequestURI());
-		
 
 		return "Groupe";
 	}
@@ -37,40 +34,36 @@ public class GroupeController {
 	@PostMapping("/Agroupe")
 	public String AjoutGroupe(@ModelAttribute Groupe groupe, Model model) {
 
-		
 		grouperepo.save(groupe);
 
 		return "redirect:/groupe";
 	}
-	
+
 	@GetMapping("/MIgroupe")
-	public String MInitial(@RequestParam int id,Model model) {
-		
-       Groupe g = grouperepo.findById(id).get();
-       
-       model.addAttribute("Groupe", g);
-       model.addAttribute("tabGroupe", ListeGroupe());
-        
+	public String MInitial(@RequestParam int id, Model model) {
+
+		Groupe g = grouperepo.findById(id).get();
+
+		model.addAttribute("Groupe", g);
+		model.addAttribute("tabGroupe", ListeGroupe());
+
 		return "Groupe";
 	}
-	
-	
+
 	@PostMapping("/MFgroupe")
-	public String MFinal(Model model,@ModelAttribute Groupe groupe) {
-	
+	public String MFinal(Model model, @ModelAttribute Groupe groupe) {
+
 		grouperepo.save(groupe);
-	
+
 		return "redirect:/groupe";
 	}
-	
+
 	@GetMapping("/Sgroupe")
-	public String SupprimerGroupe(@RequestParam int id,Model model) {
-	
+	public String SupprimerGroupe(@RequestParam int id, Model model) {
+
 		grouperepo.deleteById(id);
-		
+
 		return "redirect:/groupe";
 	}
-	
-	
 
 }

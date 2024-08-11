@@ -44,7 +44,11 @@ public class Reservation {
 	public Reservation() {
 		super();
 	}
-
+	
+	public Reservation(Vehicule vehicule) {
+	  this.vehicule=vehicule;
+	}
+	
 	public Reservation(Date date_Entree, Date date_Sortie, double frais, Vehicule vehicule, Abonnement abonnement) {
 		super();
 		Date_Entree = date_Entree;

@@ -42,11 +42,11 @@
 					
 					    <input type="hidden" th:field="*{id}">
                        
-						<label for="Numero">Le Nom du Client:</label> 
+						<label for="client">Le Nom du Client:</label> 
 						<input type="text" id="client" name="client" th:field="*{client}" required> 
 					
 					
-					   <label for="type">Le Vehicule:</label> 
+					   <label for="vehicule">Le Vehicule:</label> 
 					   <input type="text" id="vehicule" name="vehicule" th:field="*{vehicule}" required> 
 					   
                         <button onclick="EnreA()" type="button">Enregistrer</button>
@@ -59,7 +59,7 @@
 		
 			    <div class="box">
 			    
-                   	 <div style="display:inline-block;">			       
+                   	 <div>			       
 				      <form th:action="@{/RechercheC}" th:method="get">
 	                      <label>Nom du client:</label><input type="search" name="clientRe">
 	                     <button type="submit">rechercher</button>
@@ -76,7 +76,7 @@
 				        <tr th:each="c:${tabClient}">
 				           <td th:text="${c.Nom}"></td>
 				           <td th:text="${c.Adresse}"></td>
-				           <td> <a onclick="selectClient(this)" href="#">click</a> </td>
+				           <td> <a onclick="selectClient(this)" href="#" th:data-nom="${c.Nom}">click</a> </td>
 				        </tr>
 				     </table>     
 				     </div>
@@ -95,7 +95,7 @@
 	                 </div>
 	                 
 	                   
-	                <div style="display:inline-block;">
+	                <div>
 				    <table>
 				        <tr>
 				           <th>Plaque</th>
@@ -106,7 +106,7 @@
 				           <td th:text="${v.Immatriculation}"></td>
 				           <td th:text="${v.Modele}"></td>
 				           <td th:text="${v.type.Designation}"></td>
-				           <td> <a onclick="selectPlaque(this)" href="#">click</a> </td>
+				           <td> <a onclick="selectPlaque(this)" href="#" th:data-nom="${v.Immatriculation}">click</a> </td>
 				        </tr>
 				     
 				    </table>
@@ -127,8 +127,7 @@
 							<th>Nom du Client</th>			
 							<th>Marque du Vehicule</th>		
 							<th>Date d'Abonnement</th>			
-							<th>Etat</th>
-							
+							<th>Etat</th>			
 							<th>Actions</th>					
 						</tr>
 					</thead>
@@ -145,8 +144,8 @@
 						   <td th:text="${a.Etat}"></td>
 						  
 						   <td>
-						      <a th:href="@{/MIabonnement?(id=${a.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
-						      <a th:href="@{/Sabonnement?(id=${a.id}) }" th:name="${a.Numero}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						      <a th:href="@{/MIabonnement?(id=${a.id}) }"><i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
+						      <a th:href="@{/Sabonnement?(id=${a.id}) }" th:name="${a.id}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
 						   </td>   
 						</tr>
 					</tbody>
@@ -154,8 +153,16 @@
 			  </div>
 		</div>
 		 	</div>
-	
-		
+		 	
+		 	<div class="lien_pg">
+					
+					<a class="link_pg"> <i class="bx bx-chevron-left"> </i> </a>
+
+					<a href="#" class="link_pg"><span style="font-weight: bold">1</span></a>
+
+					<a class="link_pg"> <i class="bx bx-chevron-right"> </i> </a>
+
+			</div>
 		
 	</div>
 
@@ -164,25 +171,25 @@
 </section>
 
 	<script>
-		function EnreB() {
+		function EnreA() {
 			document.getElementById("form").method="post";
 			document.getElementById("form").action="/Parking/Aabonnement";
 			document.getElementById("form").submit();
 		}
 
-		function ModifB() {
+		function ModifA() {
 			document.getElementById("form").method="post";
 			document.getElementById("form").action = "/Parking/MFabonnement";
 			document.getElementById("form").submit();
 		}
 		
 		function selectClient(element){ 		
-			var selectionC= element.id;		
+			var selectionC= element.getAttribute("data-nom");		
 			document.getElementById("client").value=selectionC;	
 		}
 		
 		function selectPlaque(element){ 
-			var selectionV= element.id;			
+			var selectionV= element.getAttribute("data-nom");			
 			document.getElementById("vehicule").value=selectionV;		
 		}
 		

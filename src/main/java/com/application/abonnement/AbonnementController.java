@@ -15,8 +15,6 @@ import com.application.client.ClientRepo;
 import com.application.vehicule.Vehicule;
 import com.application.vehicule.VehiculeRepo;
 
-import jakarta.servlet.http.HttpServletRequest;
-
 @Controller
 public class AbonnementController {
 
@@ -42,21 +40,30 @@ public class AbonnementController {
 	}
 
 	@GetMapping("/abonnement")
-	public String pageAbonnement(Model model, HttpServletRequest request) {
+	public String pageAbonnement(Model model) {
 
 		model.addAttribute("tabAbonnement", ListeAbonnement());
 		model.addAttribute("Abonnement", new Abonnement());
 		model.addAttribute("tabClient",ListeClient() );
 		model.addAttribute("tabVehicule",ListeVehicule() );
 
-		model.addAttribute("Path", request.getRequestURI());
-
 		return "Abonnement";
 	}
 
 	@PostMapping("/Aabonnement")
-	public String AjoutAbonnement(@ModelAttribute Abonnement Abonnement, Model model) {
-		abonnementrepo.save(Abonnement);
+	public String AjoutAbonnement(@RequestParam("client") String clientNom,@RequestParam("vehicule") String vehiculeNom) {
+		
+		Client c = clientrepo.ChercherParNom(clientNom);
+		Vehicule v = vehiculerepo.ChercherParImmatriculation(vehiculeNom);
+			
+		if(c==null || v==null) {
+			return "redirect:/abonnement";
+		}
+		
+		Abonnement ab = new Abonnement(v, c);
+		
+		abonnementrepo.save(ab);
+		
 		return "redirect:/abonnement";
 	}
 
