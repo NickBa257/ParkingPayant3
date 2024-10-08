@@ -20,6 +20,7 @@ public class Personnel {
 	
 	@Column(nullable=false)
 	private String Nom;
+	
 	private String Adresse;
 	
 	@Column(nullable=false)

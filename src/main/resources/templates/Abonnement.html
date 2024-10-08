@@ -49,6 +49,16 @@
 					   <label for="vehicule">Le Vehicule:</label> 
 					   <input type="text" id="vehicule" name="vehicule" th:field="*{vehicule}" required> 
 					   
+					    <label for="periode">Periode(mois)*:</label> 
+					   <input type="number" min=1 id="periode" name="periode" th:field="*{periode}" required> 
+					   
+					   <label>Indiquer La Place*:</label>
+					   
+					   <select th:name="place">
+						   <option disabled selected>Choisissez</option>
+						   <option th:each="p:${tabPlace}" th:value="${p.Numero}" th:text="${p.Numero}"></option>
+						</select>	
+					   
                         <button onclick="EnreA()" type="button">Enregistrer</button>
                         <button onclick="ModifA()" type="button">Modifier</button>
                        
@@ -78,11 +88,24 @@
 				           <td th:text="${c.Adresse}"></td>
 				           <td> <a onclick="selectClient(this)" href="#" th:data-nom="${c.Nom}">click</a> </td>
 				        </tr>
+				        
 				     </table>     
 				     </div>
+				     
+				   <div class="lien_pg">
+					
+					<a class="link_pg"> <i class="bx bx-chevron-left"> </i> </a>
+
+					<a href="#" class="link_pg"><span style="font-weight: bold">1</span></a>
+
+					<a class="link_pg"> <i class="bx bx-chevron-right"> </i> </a>
+
+			       </div>
+		
+				     
 	            </div>
 			
-	             
+	             <br>
 	         
 			    <div class="box">
 			      	
@@ -111,6 +134,17 @@
 				     
 				    </table>
 				    </div>
+				    
+				    <div class="lien_pg">
+					
+					<a class="link_pg"> <i class="bx bx-chevron-left"> </i> </a>
+
+					<a href="#" class="link_pg"><span style="font-weight: bold">1</span></a>
+
+					<a class="link_pg"> <i class="bx bx-chevron-right"> </i> </a>
+
+		          </div>
+		
 	          
 				</div>
 		 	</div>
@@ -126,8 +160,10 @@
 							<th>#</th>
 							<th>Nom du Client</th>			
 							<th>Marque du Vehicule</th>		
-							<th>Date d'Abonnement</th>			
-							<th>Etat</th>			
+							<th>Date d'Abonnement</th>
+							<th>Fin de l'Abonnement</th>			
+							<th>Etat</th>	
+							<th># Place</th>		
 							<th>Actions</th>					
 						</tr>
 					</thead>
@@ -140,9 +176,11 @@
 						   <td th:text="${a.id}"></td>
 						   <td th:text="${a.client.Nom}"></td>			   
 						   <td th:text="${a.vehicule.Marque}"></td>
-						   <td th:text="${a.Date}"></td>
+						   <td th:text="${a.debut}"></td>
+						   <td th:text="${a.fin}"></td>
 						   <td th:text="${a.Etat}"></td>
-						  
+						   <td th:text="${a.place.Numero}"></td>
+						   
 						   <td>
 						      <a th:href="@{/MIabonnement?(id=${a.id}) }"><i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
 						      <a th:href="@{/Sabonnement?(id=${a.id}) }" th:name="${a.id}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
@@ -151,10 +189,8 @@
 					</tbody>
 				</table>	
 			  </div>
-		</div>
-		 	</div>
-		 	
-		 	<div class="lien_pg">
+			  
+			  <div class="lien_pg">
 					
 					<a class="link_pg"> <i class="bx bx-chevron-left"> </i> </a>
 
@@ -164,6 +200,10 @@
 
 			</div>
 		
+		         </div>
+		 	</div>
+		 	
+		 	
 	</div>
 
   	<div th:replace="~{inclusions/Copyright :: Copy}"></div>

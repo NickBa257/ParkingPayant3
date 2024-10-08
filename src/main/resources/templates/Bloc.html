@@ -34,7 +34,7 @@
 
 	<div class="home-content">
 		<div class="overview-boxes">
-			<div class="box">
+			<div th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}"class="box">
 					<form id="form" th:object="${Bloc}">
 					
 					    <input type="hidden" th:field="*{id}">
@@ -48,7 +48,6 @@
 						   <option disabled selected>Choisissez</option>
 						   <option th:each="t:${tabType}" th:value="${t.id}" th:text="${t.Designation}"></option>
 						</select>
-						
                         <button onclick="EnreB()" type="button">Enregistrer</button>
                         <button onclick="ModifB()" type="button">Modifier</button>
                        
@@ -63,7 +62,7 @@
 							<th>#</th>
 							<th>Numero</th>			
 							<th>Reserve pour</th>
-							<th>Actions</th>					
+							<th th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" >Actions</th>					
 						</tr>
 					</thead>
 
@@ -76,7 +75,7 @@
 						   <td th:text="${b.Numero}"></td>			   
 						   <td th:text="${b.type.Designation}"></td>
 						  
-						   <td>
+						   <td th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" >
 						      <a th:href="@{/MIbloc?(id=${b.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
 						      <a th:href="@{/Sbloc?(id=${b.id}) }" th:name="${b.Numero}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
 						   </td>
@@ -88,14 +87,22 @@
 				</table>
 				
 				<div class="lien_pg">
+						
+						<a th:if="${currentPage > 0}"
+							th:href="@{/bloc(page=${currentPage-1}, size=${size})}">
+							<i class="bx bx-chevron-left"></i>
+						</a>
+
+						
+						<span th:text="${(currentPage+1)}"></span>
+						
 					
-					<a class="link_pg"> <i class="bx bx-chevron-left"> </i> </a>
+						<a th:if="${currentPage < totalPages - 1}"
+							th:href="@{/bloc(page=${currentPage+1}, size=${size})}">
+							<i class="bx bx-chevron-right"></i>
+						</a>
+					</div>
 
-					<a href="#" class="link_pg"><span style="font-weight: bold">1</span></a>
-
-					<a class="link_pg"> <i class="bx bx-chevron-right"> </i> </a>
-
-				</div>
 				
 				
 			</div>

@@ -26,7 +26,7 @@ public class Accueil {
 	}
 
 	@GetMapping("/SessionT")
-	public String SessionTermine(@RequestParam String message, Model model) {
+	public String SessionTermine(@RequestParam(required = false,defaultValue = "La session a termine.Reconnectez-vous!") String message, Model model) {
 
 		model.addAttribute("message", message);
 
@@ -54,7 +54,6 @@ public class Accueil {
 		if (session.getAttribute("Personnel") instanceof Personnel) {
 			session.invalidate();
 		}
-
 		return "redirect:/home";
 	}
 

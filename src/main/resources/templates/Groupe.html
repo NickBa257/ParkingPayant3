@@ -36,7 +36,7 @@
 
 	<div class="home-content">
 		<div class="overview-boxes">
-			<div class="box">
+			<div th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}"  class="box">
 					<form id="form" th:object="${Groupe}">
 					
 					    <input type="hidden" th:field="*{id}">
@@ -61,7 +61,7 @@
 							<th>#</th>
 							<th>Designation</th>
 							<th>Description</th>
-							<th>Actions</th>					
+							<th th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" >Actions</th>					
 						</tr>
 					</thead>
 
@@ -74,7 +74,7 @@
 						   <td th:text="${g.Designation}"></td>
 						   <td th:text="${g.Description}"></td>
 						   
-						   <td>
+						   <td th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" >
 						      <a th:href="@{/MIgroupe?(id=${g.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
 						      <a th:href="@{/Sgroupe?(id=${g.id}) }" th:name="${g.Designation}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
 						   </td>
@@ -84,17 +84,7 @@
 					</tbody>
 
 				</table>
-				
-				<div class="lien_pg">
-					
-					<a class="link_pg"> <i class="bx bx-chevron-left"> </i> </a>
-
-					<a href="#" class="link_pg"><span style="font-weight: bold">1</span></a>
-
-					<a class="link_pg"> <i class="bx bx-chevron-right"> </i> </a>
-
-				</div>
-				
+	
 				
 			</div>
 

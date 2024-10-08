@@ -1,18 +1,21 @@
 package com.application.reservation;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.concurrent.TimeUnit;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import com.application.abonnement.Abonnement;
-import com.application.abonnement.AbonnementRepo;
+import com.application.place.Place;
+import com.application.place.PlaceRepo;
 import com.application.vehicule.Vehicule;
 import com.application.vehicule.VehiculeRepo;
 
@@ -23,89 +26,108 @@ public class ReservationController {
 	ReservationRepo reservationrepo;
 
 	@Autowired
-	AbonnementRepo abonnementrepo;
-
-	@Autowired
 	VehiculeRepo vehiculerepo;
 
-	public ArrayList<Reservation> ListeReservation() {
-		return (ArrayList<Reservation>) reservationrepo.findAll();
+	@Autowired
+	PlaceRepo placeRepo;
+
+	public List<Reservation> ListeReservation(int pageR, int sizeR) {
+		Pageable pageable = PageRequest.of(pageR, sizeR);
+		return reservationrepo.findAll(pageable).getContent();
 	}
 
-	public ArrayList<Abonnement> ListeAbonne() {
-		return (ArrayList<Abonnement>) abonnementrepo.findAll();
+	public List<Vehicule> ListeVehicule(int pageV, int sizeV) {
+		Pageable pageable = PageRequest.of(pageV, sizeV);
+		return vehiculerepo.findAll(pageable).getContent();
 	}
 
-	public ArrayList<Vehicule> ListeVehicule() {
-		return (ArrayList<Vehicule>) vehiculerepo.findAll();
+	public List<Place> ListePlace() {
+		return placeRepo.placesDisponibles();
 	}
 
 	@GetMapping("/reservation")
-	public String pageReservation(Model model) {
+	public String pageReservation(@RequestParam(defaultValue = "0") int pageR,
+			@RequestParam(defaultValue = "5") int sizeR, @RequestParam(defaultValue = "0") int pageV,
+			@RequestParam(defaultValue = "5") int sizeV, Model model) {
 
-		model.addAttribute("tabReservation", ListeReservation());
-		model.addAttribute("tabVehicule", ListeVehicule());
+		if (model.getAttribute("message") != null) {
+			model.addAttribute("message", model.getAttribute("message"));
+		}
+
+		model.addAttribute("sizeR", sizeR);
+		model.addAttribute("currentPageR", pageR);
+		model.addAttribute("totalPagesR", ListeReservation(pageR, sizeR).size());
+		model.addAttribute("tabReservation", ListeReservation(pageR, sizeR));
+
+		model.addAttribute("tabVehicule", ListeVehicule(pageV, sizeV));
+		model.addAttribute("sizeV", sizeV);
+		model.addAttribute("currentPageV", pageV);
+		model.addAttribute("totalPagesV", ListeVehicule(pageV, sizeV).size());
+
+		model.addAttribute("tabPlace", ListePlace());
 
 		return "Reservation";
 	}
 
 	@PostMapping("/Areservation")
-	public String AjoutReservation(@RequestParam("vehicule") String nV) {
+	public String AjoutReservation(@RequestParam("vehicule") String nV, @RequestParam("place") String place,
+			RedirectAttributes ra) {
 
 		Reservation r = null;
 
 		Vehicule v = vehiculerepo.ChercherParImmatriculation(nV);
 
+		Place p = placeRepo.recherchePlaceParDesignation(place);
+
 		if (v == null) {
+
+			ra.addFlashAttribute("message", "Ce vehicule n'existe pas dans la base de donnee.Enregistre le d'abord");
+
 			return "redirect:/reservation";
 		}
 
-		Abonnement a = abonnementrepo.RechercheVoiture(v.getId());
+		if (p == null) {
 
-		if (a != null) {
-			r = new Reservation();
-			r.setAbonnement(a);
+			ra.addFlashAttribute("message", "Entrer une place valide!");
 
-			reservationrepo.save(r);
-
-		} else {
-			r = new Reservation(v);
-			reservationrepo.save(r);
+			return "redirect:/reservation";
 		}
+
+		r = new Reservation(v, p);
+
+		reservationrepo.save(r);
+
+		ra.addFlashAttribute("message", "Vehicule enregistre avec success.");
+
 		return "redirect:/reservation";
 	}
 
 	@GetMapping("/Payreservation")
-	public String Payement(@RequestParam long id) {
+	public String Payement(@RequestParam long id, RedirectAttributes ra) {
 
 		Reservation r = reservationrepo.findById(id).get();
-		
-		if(r.getFrais()==0) {
-			
-			r.setDate_Sortie(new Date());
-			
-			long TempsEcoulesMilli = (r.getDate_Sortie().getTime()) - (r.getDate_Entree().getTime());
 
-			long TempsEcouleMinutes = TimeUnit.MILLISECONDS.toMinutes(TempsEcoulesMilli);
-			
-			System.out.println(TempsEcouleMinutes);
-			
+		if (r.getFrais() == 0) {
+
+			r.setDate_Sortie(LocalDateTime.now());
+
+			long TempsEcouleMinutes = ChronoUnit.MINUTES.between(r.getDate_Entree(), r.getDate_Sortie());
+
 			double Frais = 0;
-			
-			if (r.getAbonnement() != null) {
-				
-				Frais = r.getAbonnement().getVehicule().getType().getTarif_Abonne()*TempsEcouleMinutes;
-				r.setFrais(Frais);
-				
-			} else {
-				
-				Frais = r.getVehicule().getType().getTarif_minute()*TempsEcouleMinutes;
-				r.setFrais(Frais);
-			}
+
+			Frais = r.getVehicule().getType().getTarif_minute() * TempsEcouleMinutes;
+			r.setFrais(Frais);
 
 			reservationrepo.save(r);
+
+			ra.addFlashAttribute("message", "Paiement de " + Frais + " avec success.");
+
+		} else {
+
+			ra.addFlashAttribute("message", "Le vehicule est en ordre!");
+
 		}
-	
+
 		return "redirect:/reservation";
 	}
 

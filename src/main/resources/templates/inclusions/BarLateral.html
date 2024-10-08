@@ -18,7 +18,7 @@
      var redirect = /*[[${session.Personnel}]]*/ false;
      
      if(!redirect){	 
-    	 window.location.href="/Parking/SessionT?message=La session a termine.Reconnectez-vous!";
+    	 window.location.href="/Parking/SessionT";
      }
      
      var message = /*[[${message}]]*/ false;
@@ -42,8 +42,7 @@
 				<a th:href="@{/home}"> <i class='bx bxs-dashboard' ></i> <span
 					class="links_name">Tableau de Bord</span></a>
 			</li>
-			
-       
+			  
 			<li>
 			 <a th:href="@{/client}"><i class='bx bx-grid-alt'></i> <span class="links_name">Clients</span></a>
 			</li>
@@ -53,27 +52,30 @@
 			 <a th:href="@{/personnel}"><i class='bx bxs-user'></i> <span class="links_name">Personnels</span></a>
 			</li>
 			
-			<li>
+			<li th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}">
 			 <a th:href="@{/groupe}"><i class='bx bxs-group'></i> <span class="links_name">Groupes</span></a>
 			 </li>
 
 
-			<li><a th:href="@{/type}"> <i class='bx bxs-car-garage'></i> <span class="links_name">Types de Vehicules</span></a>
+			<li th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}">
+			<a th:href="@{/type}"> <i class='bx bxs-car-garage'></i> <span class="links_name">Types de Vehicules</span></a>
 			</li>
 			
-			<li><a th:href="@{/bloc}"> <i class='bx bxs-building'></i> <span class="links_name">Blocs</span></a>
+			<li th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin') || session.Personnel.groupe.Designation.equalsIgnoreCase('GeraNt')}">
+			<a th:href="@{/bloc}"> <i class='bx bxs-building'></i> <span class="links_name">Blocs</span></a>
 			</li>
 			
-			<li><a th:href="@{/place}"> <i class='bx bx-space-bar'></i> <span class="links_name">Places</span></a>
+			<li th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin') || session.Personnel.groupe.Designation.equalsIgnoreCase('GeraNt')}">
+			<a th:href="@{/place}"> <i class='bx bx-space-bar'></i> <span class="links_name">Places</span></a>
 			</li>
 			
 			<li><a th:href="@{/vehicule}"> <i class='bx bxs-car'></i> <span class="links_name">Vehicules</span></a>
 			</li>
 			
-			<li><a th:href="@{/abonnement}"> <i class='bx bx-space'></i> <span class="links_name">Abonnés</span></a>
+			<li><a th:href="@{/abonnement}"> <i class='bx bxs-user'></i> <span class="links_name">Abonnés</span></a>
 			</li>
 			
-			<li><a th:href="@{/reservation}"> <i class='bx bxs'></i> <span class="links_name">Réservations</span></a>
+			<li><a th:href="@{/reservation}"> <i class='bx bxs-user'></i> <span class="links_name">Réservations</span></a>
 			</li>
 								
 

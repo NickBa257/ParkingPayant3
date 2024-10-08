@@ -1,10 +1,12 @@
 package com.application.abonnement;
 
-import java.util.Date;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
 import com.application.client.Client;
+import com.application.place.Place;
 import com.application.vehicule.Vehicule;
 
 import jakarta.persistence.Column;
@@ -24,36 +26,62 @@ public class Abonnement {
 	private long id;
 
 	@ManyToOne
-	@JoinColumn(name = "idVehicule",nullable=false)
+	@JoinColumn(name = "idVehicule", nullable = false)
 	private Vehicule vehicule;
 
 	@ManyToOne
-	@JoinColumn(name = "idClient",nullable=false)
+	@JoinColumn(name = "idClient", nullable = false)
 	private Client client;
 
-	@DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
-	@Column(nullable=false)
-	private Date Date;
-	
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	private LocalDate debut;
+
+	@Column(nullable = false)
+	private int periode;
+
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	private LocalDate fin;
+
 	private boolean Etat;
+
+	@ManyToOne
+	@JoinColumn(name = "idPlace", nullable = false)
+	private Place place;
 
 	public Abonnement() {
 		super();
 	}
 
-	public Abonnement(Vehicule vehicule, Client client) {
+	public Abonnement(Vehicule vehicule, Client client, int p, Place place) {
 		this.vehicule = vehicule;
 		this.client = client;
-		this.Date = new Date();
-		Etat = true;
+		periode = p;
+		debut = LocalDate.now();
+		fin = debut.plusMonths(periode);
+
+		if (ChronoUnit.DAYS.between(debut, fin) > 0) {
+			Etat = true;
+		} else {
+			Etat = false;
+		}
+		this.place = place;
 	}
 
-	public Abonnement(long id, Vehicule vehicule, Client client) {
+	public Abonnement(long id, Vehicule vehicule, Client client, int p, Place place) {
 		this.id = id;
 		this.vehicule = vehicule;
 		this.client = client;
-		this.Date = new Date();
-		Etat = true;
+		periode = p;
+		debut = LocalDate.now();
+		fin = debut.plusMonths(periode);
+
+		if (ChronoUnit.DAYS.between(debut, fin) > 0) {
+			Etat = true;
+		} else {
+			Etat = false;
+		}
+
+		this.place = place;
 	}
 
 	public long getId() {
@@ -80,12 +108,20 @@ public class Abonnement {
 		this.client = client;
 	}
 
-	public Date getDate() {
-		return Date;
+	public int getPeriode() {
+		return periode;
 	}
 
-	public void setDate(Date date) {
-		this.Date = date;
+	public void setPeriode(int periode) {
+		this.periode = periode;
+	}
+
+	public LocalDate getDebut() {
+		return debut;
+	}
+
+	public void setDebut(LocalDate debut) {
+		this.debut = debut;
 	}
 
 	public boolean isEtat() {
@@ -94,6 +130,22 @@ public class Abonnement {
 
 	public void setEtat(boolean etat) {
 		Etat = etat;
+	}
+
+	public LocalDate getFin() {
+		return fin;
+	}
+
+	public void setFin(LocalDate fin) {
+		this.fin = fin;
+	}
+
+	public Place getPlace() {
+		return place;
+	}
+
+	public void setPlace(Place place) {
+		this.place = place;
 	}
 
 }

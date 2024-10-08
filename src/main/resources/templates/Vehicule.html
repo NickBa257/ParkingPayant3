@@ -61,7 +61,7 @@
 						</select>
 						
                         <button onclick="EnreV()" type="button">Enregistrer</button>
-                        <button onclick="ModifV()" type="button">Modifier</button>
+                        <button th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin') || session.Personnel.groupe.Designation.equalsIgnoreCase('GeraNt')}"  onclick="ModifV()" type="button">Modifier</button>
                        
 					</form>
 				</div>
@@ -77,7 +77,7 @@
 							<th>Marque</th>
 							<th>Couleur</th>
 							<th>Est de type</th>
-							<th>Actions</th>					
+							<th th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin') || session.Personnel.groupe.Designation.equalsIgnoreCase('GeraNt')}" >Actions</th>					
 						</tr>
 					</thead>
 
@@ -93,9 +93,9 @@
 						   <td th:text="${v.Couleur}"></td>
 						   <td th:text="${v.type.Designation}"></td>
 						 
-						   <td>
+						   <td th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin') || session.Personnel.groupe.Designation.equalsIgnoreCase('GeraNt')}" >
 						      <a th:href="@{/MIvehicule?(id=${v.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
-						      <a th:href="@{/Svehicule?(id=${v.id}) }" th:name="${v.Marque}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						      <a th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" th:href="@{/Svehicule?(id=${v.id}) }" th:name="${v.Marque}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
 						   </td>
 						   
 						</tr>
@@ -105,14 +105,22 @@
 				</table>
 				
 				<div class="lien_pg">
+						
+						<a th:if="${currentPage > 0}"
+							th:href="@{/vehicule(page=${currentPage-1}, size=${size})}">
+							<i class="bx bx-chevron-left"></i>
+						</a>
+
+						
+						<span th:text="${(currentPage+1)}"></span>
+						
 					
-					<a class="link_pg"> <i class="bx bx-chevron-left"> </i> </a>
+						<a th:if="${currentPage < totalPages - 1}"
+							th:href="@{/vehicule(page=${currentPage+1}, size=${size})}">
+							<i class="bx bx-chevron-right"></i>
+						</a>
+					</div>
 
-					<a href="#" class="link_pg"><span style="font-weight: bold">1</span></a>
-
-					<a class="link_pg"> <i class="bx bx-chevron-right"> </i> </a>
-
-				</div>
 				
 				
 			</div>

@@ -21,8 +21,6 @@ public class Bloc {
 	@Column(nullable=false)
 	private String Numero;
 	
-	/*@Transient
-	public int nbrePlace; */
 
 	@ManyToOne
 	@JoinColumn(name = "idType",nullable=false)

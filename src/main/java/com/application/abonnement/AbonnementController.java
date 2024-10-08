@@ -1,6 +1,6 @@
 package com.application.abonnement;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.application.client.Client;
 import com.application.client.ClientRepo;
+import com.application.place.Place;
+import com.application.place.PlaceRepo;
 import com.application.vehicule.Vehicule;
 import com.application.vehicule.VehiculeRepo;
 
@@ -27,16 +29,23 @@ public class AbonnementController {
 	@Autowired
 	VehiculeRepo vehiculerepo;
 
-	public ArrayList<Abonnement> ListeAbonnement() {
-		return (ArrayList<Abonnement>) abonnementrepo.findAll();
+	@Autowired
+	PlaceRepo placeRepo;
+
+	public List<Abonnement> ListeAbonnement() {
+		return abonnementrepo.findAll();
 	}
 
-	public ArrayList<Client> ListeClient() {
-		return (ArrayList<Client>) clientrepo.findAll();
+	public List<Client> ListeClient() {
+		return  clientrepo.findAll();
 	}
 
-	public ArrayList<Vehicule> ListeVehicule() {
-		return (ArrayList<Vehicule>) vehiculerepo.findAll();
+	public List<Vehicule> ListeVehicule() {
+		return vehiculerepo.findAll();
+	}
+	
+	public List<Place> ListePlace() {
+		return  placeRepo.placesDisponibles();
 	}
 
 	@GetMapping("/abonnement")
@@ -44,26 +53,30 @@ public class AbonnementController {
 
 		model.addAttribute("tabAbonnement", ListeAbonnement());
 		model.addAttribute("Abonnement", new Abonnement());
-		model.addAttribute("tabClient",ListeClient() );
-		model.addAttribute("tabVehicule",ListeVehicule() );
+		model.addAttribute("tabClient", ListeClient());
+		model.addAttribute("tabVehicule", ListeVehicule());
+		model.addAttribute("tabPlace", ListePlace());
 
 		return "Abonnement";
 	}
 
 	@PostMapping("/Aabonnement")
-	public String AjoutAbonnement(@RequestParam("client") String clientNom,@RequestParam("vehicule") String vehiculeNom) {
-		
+	public String AjoutAbonnement(@RequestParam("client") String clientNom,
+			@RequestParam("vehicule") String vehiculeNom, @RequestParam("place") String place,
+			@RequestParam("periode") int periode) {
+
 		Client c = clientrepo.ChercherParNom(clientNom);
 		Vehicule v = vehiculerepo.ChercherParImmatriculation(vehiculeNom);
-			
-		if(c==null || v==null) {
+		Place p = placeRepo.recherchePlaceParDesignation(place);
+
+		if (c == null || v == null || p == null) {
 			return "redirect:/abonnement";
 		}
-		
-		Abonnement ab = new Abonnement(v, c);
-		
+
+		Abonnement ab = new Abonnement(v, c, periode, p);
+
 		abonnementrepo.save(ab);
-		
+
 		return "redirect:/abonnement";
 	}
 
@@ -74,8 +87,9 @@ public class AbonnementController {
 
 		model.addAttribute("tabAbonnement", ListeAbonnement());
 		model.addAttribute("Abonnement", a);
-		model.addAttribute("tabClient",ListeClient() );
-		model.addAttribute("tabVehicule",ListeVehicule() );
+		model.addAttribute("tabClient", ListeClient());
+		model.addAttribute("tabVehicule", ListeVehicule());
+		model.addAttribute("tabPlace", ListePlace());
 
 		return "Abonnement";
 	}

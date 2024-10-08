@@ -1,11 +1,10 @@
 package com.application.reservation;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
-import org.hibernate.annotations.CreationTimestamp;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import com.application.abonnement.Abonnement;
+import com.application.place.Place;
 import com.application.vehicule.Vehicule;
 
 import jakarta.persistence.Column;
@@ -21,51 +20,44 @@ public class Reservation {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name="idReservation")
+	@Column(name = "idReservation")
 	private long id;
-	
-	@DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
-	@CreationTimestamp
-	private Date Date_Entree;
-	
-	@DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
-	private Date Date_Sortie;
+
+	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+	private LocalDateTime Date_Entree;
+
+	@DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+	private LocalDateTime Date_Sortie;
 
 	private double Frais;
 
 	@ManyToOne
-	@JoinColumn(name = "idVehicule")
+	@JoinColumn(name = "idVehicule", nullable = false)
 	private Vehicule vehicule;
 
 	@ManyToOne
-	@JoinColumn(name = "idAbonnement")
-	private Abonnement abonnement;
+	@JoinColumn(name = "idPlace", nullable = false)
+	private Place place;
 
 	public Reservation() {
 		super();
 	}
-	
-	public Reservation(Vehicule vehicule) {
-	  this.vehicule=vehicule;
-	}
-	
-	public Reservation(Date date_Entree, Date date_Sortie, double frais, Vehicule vehicule, Abonnement abonnement) {
-		super();
-		Date_Entree = date_Entree;
-		Date_Sortie = date_Sortie;
-		Frais = frais;
+
+	public Reservation(Vehicule vehicule, Place place) {
 		this.vehicule = vehicule;
-		this.abonnement = abonnement;
+		this.place = place;
+		Date_Entree = LocalDateTime.now();
 	}
 
-	public Reservation(long id, Date date_Entree, Date date_Sortie, double frais, Vehicule vehicule,Abonnement abonnement) {
+	public Reservation(long id, LocalDateTime date_Entree, LocalDateTime date_Sortie, double frais, Vehicule vehicule,
+			Place place) {
 		super();
 		this.id = id;
 		Date_Entree = date_Entree;
 		Date_Sortie = date_Sortie;
 		Frais = frais;
 		this.vehicule = vehicule;
-		this.abonnement = abonnement;
+		this.place = place;
 	}
 
 	public long getId() {
@@ -74,22 +66,6 @@ public class Reservation {
 
 	public void setId(long id) {
 		this.id = id;
-	}
-
-	public Date getDate_Entree() {
-		return Date_Entree;
-	}
-
-	public void setDate_Entree(Date date_Entree) {
-		Date_Entree = date_Entree;
-	}
-
-	public Date getDate_Sortie() {
-		return Date_Sortie;
-	}
-
-	public void setDate_Sortie(Date date_Sortie) {
-		Date_Sortie = date_Sortie;
 	}
 
 	public double getFrais() {
@@ -108,12 +84,28 @@ public class Reservation {
 		this.vehicule = vehicule;
 	}
 
-	public Abonnement getAbonnement() {
-		return abonnement;
+	public LocalDateTime getDate_Entree() {
+		return Date_Entree;
 	}
 
-	public void setAbonnement(Abonnement abonnement) {
-		this.abonnement = abonnement;
+	public void setDate_Entree(LocalDateTime date_Entree) {
+		Date_Entree = date_Entree;
+	}
+
+	public LocalDateTime getDate_Sortie() {
+		return Date_Sortie;
+	}
+
+	public void setDate_Sortie(LocalDateTime date_Sortie) {
+		Date_Sortie = date_Sortie;
+	}
+
+	public Place getPlace() {
+		return place;
+	}
+
+	public void setPlace(Place place) {
+		this.place = place;
 	}
 
 }

@@ -84,39 +84,60 @@
 
 					<tbody id="ResultsTableBody">
 						
-						<tr th:each="p:${tabPersonnel}">
+						<tr th:each="p:${tabPersonnel}" th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}">
 						
 						   <td th:text="${p.id}"></td>
 						   <td th:text="${p.Nom}"></td>
 						   <td th:text="${p.Adresse}"></td>
-						   <td th:text="${p.NU}"></td>
-						   <td th:text="${p.MDP}"></td>
+						   <td th:text="${p.NU}"></td>		
+						   <td>*******</td>					   
 						   <td th:text="${p.groupe.Designation}"></td>
 						   
 						   <td>
 						      <a th:href="@{/MIpersonnel?(id=${p.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
-						      <a th:href="@{/Spersonnel?(id=${p.id}) }" th:name="${p.NU}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
+						      <a th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}"  th:href="@{/Spersonnel?(id=${p.id}) }" th:name="${p.NU}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
 						   </td>
 						   
 						</tr>
+						
+						<tr th:unless="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}">
+						
+						   <td>1</td>
+						   <td th:text="${session.Personnel.Nom}"></td>
+						   <td th:text="${session.Personnel.Adresse}"></td>
+						   <td th:text="${session.Personnel.NU}"></td>
+						   <td>********</td>
+						   <td th:text="${session.Personnel.groupe.Designation}"></td>
+						   
+						   <td>
+						      <a th:href="@{/MIpersonnel?(id=${p.id})}"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
+						   </td>
+						
+						</tr>
+						
+						
 						
 					</tbody>
 
 				</table>
 				
-				<div class="lien_pg">
-					
-					<a class="link_pg"> <i class="bx bx-chevron-left"> </i> </a>
-					
+				<div th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}"class="lien_pg">
+						
+						<a th:if="${currentPage > 0}"
+							th:href="@{/personnel(page=${currentPage-1}, size=${size})}">
+							<i class="bx bx-chevron-left"></i>
+						</a>
 
-					     <a href="#" class="link_pg"><span style="font-weight: bold">1</span></a> 
-					    <a href="#" class="link_pg"><span style="font-weight: bold">2</span></a>   
-					      <a href="#" class="link_pg"><span style="font-weight: bold">3</span></a>   	  
-				
+						
+						<span th:text="${(currentPage+1)}"></span>
+						
 					
-					<a class="link_pg"> <i class="bx bx-chevron-right"> </i> </a>
+						<a th:if="${currentPage < totalPages - 1}"
+							th:href="@{/personnel(page=${currentPage+1}, size=${size})}">
+							<i class="bx bx-chevron-right"></i>
+						</a>
+			   </div> 
 
-				</div>
 				
 				
 			</div>

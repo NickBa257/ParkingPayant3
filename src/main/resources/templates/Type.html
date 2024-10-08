@@ -36,7 +36,7 @@
 
 	<div class="home-content">
 		<div class="overview-boxes">
-			<div class="box">
+			<div th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}"  class="box">
 					<form id="form" th:object="${Type}">
 					
 					    <input type="hidden" th:field="*{id}">
@@ -66,7 +66,7 @@
 							<th>Designation</th>
 							<th>Tarif par Minute</th>
 						    <th>Tarif pour Abonne</th>
-							<th>Actions</th>					
+							<th th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" >Actions</th>					
 						</tr>
 					</thead>
 
@@ -80,7 +80,7 @@
 						   <td th:text="${t.Tarif_minute}"></td>
 						   <td th:text="${t.Tarif_Abonne}"></td>
 						   
-						   <td>
+						   <td th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" >
 						      <a th:href="@{/MItype?(id=${t.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
 						      <a th:href="@{/Stype?(id=${t.id}) }" th:name="${t.Designation}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
 						   </td>
@@ -92,14 +92,22 @@
 				</table>
 				
 				<div class="lien_pg">
+						
+						<a th:if="${currentPage > 0}"
+							th:href="@{/type(page=${currentPage-1}, size=${size})}">
+							<i class="bx bx-chevron-left"></i>
+						</a>
+
+						
+						<span th:text="${(currentPage+1)}"></span>
+						
 					
-					<a class="link_pg"> <i class="bx bx-chevron-left"> </i> </a>
+						<a th:if="${currentPage < totalPages - 1}"
+							th:href="@{/type(page=${currentPage+1}, size=${size})}">
+							<i class="bx bx-chevron-right"></i>
+						</a>
+					</div>
 
-					<a href="#" class="link_pg"><span style="font-weight: bold">1</span></a>
-
-					<a class="link_pg"> <i class="bx bx-chevron-right"> </i> </a>
-
-				</div>
 				
 				
 			</div>
