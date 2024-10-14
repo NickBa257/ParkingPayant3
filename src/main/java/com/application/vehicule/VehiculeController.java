@@ -58,10 +58,8 @@ public class VehiculeController {
 	@PostMapping("/Avehicule")
 	public String AjoutVehicule(@ModelAttribute Vehicule vehicule, RedirectAttributes ra) {
 
-		if (vehicule.getImmatriculation().equals("") || vehicule.getMarque().equals("")
-				|| vehicule.getModele().equals("") || vehicule.getType() == null
-				|| vehicule.getImmatriculation().equals(" ") || vehicule.getMarque().equals(" ")
-				|| vehicule.getModele().equals(" ")) {
+		if (vehicule.getImmatriculation().isBlank() || vehicule.getMarque().isBlank()
+				|| vehicule.getModele().isBlank() || vehicule.getType() == null) {
 			ra.addFlashAttribute("message", "Vous devez completez tous les champs!");
 			return "redirect:/vehicule";
 		}
@@ -99,10 +97,8 @@ public class VehiculeController {
 	@PostMapping("/MFvehicule")
 	public String MFinal(@ModelAttribute Vehicule vehicule, RedirectAttributes ra) {
 
-		if (vehicule.getImmatriculation().equals("") || vehicule.getMarque().equals("")
-				|| vehicule.getModele().equals("") || vehicule.getType() == null
-				|| vehicule.getImmatriculation().equals(" ") || vehicule.getMarque().equals(" ")
-				|| vehicule.getModele().equals(" ")) {
+		if (vehicule.getImmatriculation().isBlank() || vehicule.getMarque().isBlank()
+				|| vehicule.getModele().isBlank() || vehicule.getType() == null) {
 
 			ra.addFlashAttribute("message", "Vous devez completez tous les champs!");
 

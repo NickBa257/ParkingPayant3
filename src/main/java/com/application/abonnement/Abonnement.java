@@ -44,6 +44,8 @@ public class Abonnement {
 
 	private boolean Etat;
 
+	private double Frais;
+
 	@ManyToOne
 	@JoinColumn(name = "idPlace", nullable = false)
 	private Place place;
@@ -80,7 +82,24 @@ public class Abonnement {
 		} else {
 			Etat = false;
 		}
+		
+		this.place = place;
+	}
 
+	public Abonnement(long id, Vehicule vehicule, Client client, LocalDate debut, int periode, LocalDate fin,
+			boolean etat, double frais, Place place) {
+		this.id = id;
+		this.vehicule = vehicule;
+		this.client = client;
+		this.debut = debut;
+		this.periode = periode;
+		this.fin = fin;
+		if (ChronoUnit.DAYS.between(debut, fin) > 0) {
+			Etat = true;
+		} else {
+			Etat = false;
+		}
+		Frais = frais;
 		this.place = place;
 	}
 
@@ -138,6 +157,14 @@ public class Abonnement {
 
 	public void setFin(LocalDate fin) {
 		this.fin = fin;
+	}
+
+	public double getFrais() {
+		return Frais;
+	}
+
+	public void setFrais(double frais) {
+		Frais = frais;
 	}
 
 	public Place getPlace() {

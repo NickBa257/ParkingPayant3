@@ -37,7 +37,7 @@ public class GroupeController {
 	@PostMapping("/Agroupe")
 	public String AjoutGroupe(@ModelAttribute Groupe groupe, RedirectAttributes ra) {
 
-		if (groupe.getDesignation().equals("") || groupe.getDesignation().equals(" ")) {
+		if (groupe.getDesignation().isBlank()) {
 			ra.addFlashAttribute("message", "Vous devez completez le champ de Designation!");
 			return "redirect:/groupe";
 		}
@@ -64,7 +64,7 @@ public class GroupeController {
 	@PostMapping("/MFgroupe")
 	public String MFinal(@ModelAttribute Groupe groupe, RedirectAttributes ra) {
 
-		if (groupe.getDesignation().equals("") || groupe.getDesignation().equals(" ")) {
+		if (groupe.getDesignation().isBlank()) {
 			ra.addFlashAttribute("message", "Vous devez completez le champ de Designation!");
 			return "redirect:/groupe";
 		}

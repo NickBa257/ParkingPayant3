@@ -34,7 +34,7 @@ public class PersonnelController {
 	HttpSession session;
 
 	public List<Groupe> ListeGroupe() {
-		return  grouperepo.findAll();
+		return grouperepo.findAll();
 	}
 
 	public List<Personnel> ListePersonnel(int pg, int size) {
@@ -53,19 +53,17 @@ public class PersonnelController {
 			personnel = (Personnel) session.getAttribute("Personnel");
 
 			model.addAttribute("Personnel", personnel);
-			return "Personnel";
 		}
-
 
 		if (model.getAttribute("message") != null) {
 			model.addAttribute("message", model.getAttribute("message"));
 		}
 
 		model.addAttribute("tabGroupe", ListeGroupe());
-		model.addAttribute("tabPersonnel",ListePersonnel(page,size));
+		model.addAttribute("tabPersonnel", ListePersonnel(page, size));
 		model.addAttribute("size", size);
 		model.addAttribute("currentPage", page);
-		model.addAttribute("totalPages", ListePersonnel(page,size).size());
+		model.addAttribute("totalPages", ListePersonnel(page, size).size());
 		model.addAttribute("Personnel", new Personnel());
 
 		return "Personnel";
@@ -74,9 +72,8 @@ public class PersonnelController {
 	@PostMapping("/Apersonnel")
 	public String AjoutPersonnel(@ModelAttribute Personnel personnel, RedirectAttributes ra) {
 
-		if (personnel.getNom().equals("") || personnel.getNU().equals("") || personnel.getMDP().equals("")
-				|| personnel.getGroupe().getId() == 0 || personnel.getNom().equals(" ") || personnel.getNU().equals(" ")
-				|| personnel.getMDP().equals(" ") || personnel.getGroupe().getId() == 0) {
+		if (personnel.getNom().isBlank()|| personnel.getNU().isBlank() || personnel.getMDP().isBlank()
+				|| personnel.getGroupe().getId() == 0) {
 
 			ra.addFlashAttribute("message", "Vous devez completez tous les champs!");
 
@@ -98,12 +95,11 @@ public class PersonnelController {
 		int page = 0;
 		int size = 5;
 
-	
 		model.addAttribute("tabGroupe", ListeGroupe());
-		model.addAttribute("tabPersonnel",ListePersonnel(page,size));
+		model.addAttribute("tabPersonnel", ListePersonnel(page, size));
 		model.addAttribute("size", size);
 		model.addAttribute("currentPage", page);
-		model.addAttribute("tabPersonnel",ListePersonnel(page,size).size());
+		model.addAttribute("tabPersonnel", ListePersonnel(page, size).size());
 		model.addAttribute("Personnel", p);
 
 		return "Personnel";
@@ -112,9 +108,8 @@ public class PersonnelController {
 	@PostMapping("/MFpersonnel")
 	public String MFinal(RedirectAttributes ra, @ModelAttribute Personnel personnel) {
 
-		if (personnel.getNom().equals("") || personnel.getNU().equals("") || personnel.getMDP().equals("")
-				|| personnel.getGroupe().getId() == 0 || personnel.getNom().equals(" ") || personnel.getNU().equals(" ")
-				|| personnel.getMDP().equals(" ") || personnel.getGroupe().getId() == 0) {
+		if (personnel.getNom().isBlank()|| personnel.getNU().isBlank() || personnel.getMDP().isBlank()
+				|| personnel.getGroupe().getId() == 0) {
 
 			ra.addFlashAttribute("message", "Vous devez completez tous les champs!");
 

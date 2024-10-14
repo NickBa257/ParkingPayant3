@@ -48,8 +48,7 @@ public class ClientController {
 	@PostMapping("/Aclient")
 	public String Ajoutclient(@ModelAttribute Client client, RedirectAttributes ra) {
 
-		if (client.getNom().equals("") || client.getAdresse().equals("") || client.getNom().equals(" ")
-				|| client.getAdresse().equals(" ")) {
+		if (client.getNom().isBlank() || client.getAdresse().isBlank()) {
 			ra.addFlashAttribute("message", "Vous devez completez tous les champs!");
 			return "redirect:/client";
 		}
@@ -82,8 +81,7 @@ public class ClientController {
 	@PostMapping("/MFclient")
 	public String MFinal(RedirectAttributes ra, @ModelAttribute Client client) {
 
-		if (client.getNom().equals("") || client.getAdresse().equals("") || client.getNom().equals(" ")
-				|| client.getAdresse().equals(" ")) {
+		if (client.getNom().isBlank() || client.getAdresse().isBlank() ) {
 			ra.addFlashAttribute("message", "L'operation que vous voulez faire est impossible!");
 			return "redirect:/client";
 		}

@@ -59,8 +59,7 @@ public class PlaceController {
 	@PostMapping("/Aplace")
 	public String AjoutPlace(@ModelAttribute Place place, RedirectAttributes ra) {
 
-		if (place.getNumero().equals("") || place.getBloc().getId() == 0 || place.getNumero().equals(" ")
-				|| place.getBloc().getId() == 0) {
+		if (place.getNumero().isBlank()|| place.getBloc().getId() == 0 ) {
 
 			ra.addFlashAttribute("message", "Vous devez completez tous les champs!");
 			return "redirect:/place";
@@ -95,8 +94,7 @@ public class PlaceController {
 	@PostMapping("/MFplace")
 	public String MFinal(@ModelAttribute Place place, RedirectAttributes ra) {
 
-		if (place.getNumero().equals("") || place.getBloc().getId() == 0 || place.getNumero().equals(" ")
-				|| place.getBloc().getId() == 0) {
+		if (place.getNumero().isBlank()|| place.getBloc().getId() == 0 ) {
 
 			ra.addFlashAttribute("message", "Vous devez completez les champs");
 			return "redirect:/place";

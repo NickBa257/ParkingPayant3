@@ -76,7 +76,7 @@
 				           <td th:text="${v.Immatriculation}"></td>
 				           <td th:text="${v.Modele}"></td>
 				           <td th:text="${v.type.Designation}"></td>
-				           <td> <a onclick="selectPlaque(this)" href="#" th:data-nom="${v.Immatriculation}">click</a> </td>
+				           <td> <a title="click" onclick="selectPlaque(this)" href="#" th:data-nom="${v.Immatriculation}"><i class='bx bxs-pointer'></i></a> </td>
 				        </tr>
 				     
 				    </table>
@@ -84,7 +84,7 @@
 				    
 				    <div class="lien_pg">
 						
-						<a th:if="${currentPageV > 0}"
+						<a title="reculer" th:if="${currentPageV > 0}"
 							th:href="@{/reservation(pageV=${currentPageV-1}, sizeV=${sizeV})}">
 							<i class="bx bx-chevron-left"></i>
 						</a>
@@ -93,7 +93,7 @@
 						<span th:text="${(currentPageV+1)}"></span>
 						
 					
-						<a th:if="${currentPageV < totalPagesV - 1}"
+						<a title="avancer" th:if="${currentPageV < totalPagesV - 1}"
 							th:href="@{/reservation(pageV=${currentPageV+1}, sizeV=${sizeV})}">
 							<i class="bx bx-chevron-right"></i>
 						</a>
@@ -134,7 +134,7 @@
 						   <td th:text="${r.place.Numero}"></td>
 													   
 						   <td>
-						      <a th:href="@{/Printreservation?(id=${r.id})}"> <i class='bx bxs-printer'></i></a>&nbsp;&nbsp;
+						      <a  th:href="@{/Printreservation?(id=${r.id})}"> <i class='bx bxs-printer'></i></a>&nbsp;&nbsp;
 						      <a th:href="@{/Payreservation?(id=${r.id}) }"> <i class='bx bxs-cash'></i>Payer</a>
 						   </td>
 						   
@@ -147,7 +147,7 @@
 				
 				    <div class="lien_pg">
 						
-						<a th:if="${currentPageR > 0}"
+						<a title="reculer" th:if="${currentPageR > 0}"
 							th:href="@{/reservation(pageR=${currentPageR-1}, sizeR=${sizeR})}">
 							<i class="bx bx-chevron-left"></i>
 						</a>
@@ -156,7 +156,7 @@
 						<span th:text="${(currentPageR+1)}"></span>
 						
 					
-						<a th:if="${currentPageR < totalPagesR - 1}"
+						<a title="avancer" th:if="${currentPageR < totalPagesR - 1}"
 							th:href="@{/reservation(pageR=${currentPageR+1}, sizeR=${sizeR})}">
 							<i class="bx bx-chevron-right"></i>
 						</a>

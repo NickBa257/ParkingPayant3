@@ -42,12 +42,6 @@
 						<label for="Numero">Numero*:</label> 
 						<input type="text" id="Numero" name="Numero" th:field="*{Numero}" required> 
 					
-					
-					   <label for="type">Reserve pour*:</label> 
-						<select id="type" th:name="type">
-						   <option disabled selected>Choisissez</option>
-						   <option th:each="t:${tabType}" th:value="${t.id}" th:text="${t.Designation}"></option>
-						</select>
                         <button onclick="EnreB()" type="button">Enregistrer</button>
                         <button onclick="ModifB()" type="button">Modifier</button>
                        
@@ -61,7 +55,6 @@
 						<tr>
 							<th>#</th>
 							<th>Numero</th>			
-							<th>Reserve pour</th>
 							<th th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" >Actions</th>					
 						</tr>
 					</thead>
@@ -73,8 +66,6 @@
 						
 						   <td th:text="${b.id}"></td>
 						   <td th:text="${b.Numero}"></td>			   
-						   <td th:text="${b.type.Designation}"></td>
-						  
 						   <td th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" >
 						      <a th:href="@{/MIbloc?(id=${b.id}) }"> <i class='bx bxs-edit'></i></a>&nbsp;&nbsp;
 						      <a th:href="@{/Sbloc?(id=${b.id}) }" th:name="${b.Numero}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>
@@ -88,7 +79,7 @@
 				
 				<div class="lien_pg">
 						
-						<a th:if="${currentPage > 0}"
+						<a title="reculer" th:if="${currentPage > 0}"
 							th:href="@{/bloc(page=${currentPage-1}, size=${size})}">
 							<i class="bx bx-chevron-left"></i>
 						</a>
@@ -97,7 +88,7 @@
 						<span th:text="${(currentPage+1)}"></span>
 						
 					
-						<a th:if="${currentPage < totalPages - 1}"
+						<a title="avancer" th:if="${currentPage < totalPages - 1}"
 							th:href="@{/bloc(page=${currentPage+1}, size=${size})}">
 							<i class="bx bx-chevron-right"></i>
 						</a>

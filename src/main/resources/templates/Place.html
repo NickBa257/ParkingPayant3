@@ -54,7 +54,7 @@
 					   <label for="bloc">Est pour le bloc*:</label> 
 						<select id="bloc" th:name="bloc">
 						   <option disabled selected>Choisissez</option>
-						   <option th:each="b:${tabBloc}" th:value="${b.id}" th:text="${b.Numero}+' pour '+${b.type.Designation}"></option>
+						   <option th:each="b:${tabBloc}" th:value="${b.id}" th:text="${b.Numero}"></option>
 						</select>
 						
                         <button onclick="EnreP()" type="button">Enregistrer</button>
@@ -101,7 +101,7 @@
 				
 				<div class="lien_pg">
 						
-						<a th:if="${currentPage > 0}"
+						<a title="reculer" th:if="${currentPage > 0}"
 							th:href="@{/place(page=${currentPage-1}, size=${size})}">
 							<i class="bx bx-chevron-left"></i>
 						</a>
@@ -110,7 +110,7 @@
 						<span th:text="${(currentPage+1)}"></span>
 						
 					
-						<a th:if="${currentPage < totalPages - 1}"
+						<a title="avancer" th:if="${currentPage < totalPages - 1}"
 							th:href="@{/place(page=${currentPage+1}, size=${size})}">
 							<i class="bx bx-chevron-right"></i>
 						</a>

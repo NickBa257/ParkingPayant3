@@ -106,7 +106,7 @@
 				
 				<div class="lien_pg">
 						
-						<a th:if="${currentPage > 0}"
+						<a title="reculer" th:if="${currentPage > 0}"
 							th:href="@{/vehicule(page=${currentPage-1}, size=${size})}">
 							<i class="bx bx-chevron-left"></i>
 						</a>
@@ -115,7 +115,7 @@
 						<span th:text="${(currentPage+1)}"></span>
 						
 					
-						<a th:if="${currentPage < totalPages - 1}"
+						<a title="avancer" th:if="${currentPage < totalPages - 1}"
 							th:href="@{/vehicule(page=${currentPage+1}, size=${size})}">
 							<i class="bx bx-chevron-right"></i>
 						</a>

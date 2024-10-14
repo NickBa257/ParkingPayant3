@@ -47,8 +47,7 @@ public class TypeController {
 	@PostMapping("/Atype")
 	public String AjoutType(@ModelAttribute Type type, RedirectAttributes ra) {
 
-		if (type.getDesignation().equals("") || type.getTarif_minute() == 0 || type.getTarif_Abonne() == 0
-				|| type.getDesignation().equals(" ")) {
+		if (type.getDesignation().isBlank() || type.getTarif_minute() == 0 || type.getTarif_Abonne() == 0) {
 			ra.addFlashAttribute("message", "Vous devez completez tous les champs!");
 			return "redirect:/type";
 		}
@@ -66,7 +65,7 @@ public class TypeController {
 
 		int page = 0;
 		int size = 5;
-		
+
 		model.addAttribute("Type", t);
 		model.addAttribute("tabType", ListeType(page, size));
 		model.addAttribute("size", size);
@@ -79,8 +78,7 @@ public class TypeController {
 	@PostMapping("/MFtype")
 	public String MFinal(@ModelAttribute Type type, RedirectAttributes ra) {
 
-		if (type.getDesignation().equals("") || type.getTarif_minute() == 0 || type.getTarif_Abonne() == 0
-				|| type.getDesignation().equals(" ")) {
+		if (type.getDesignation().isBlank() || type.getTarif_minute() == 0 || type.getTarif_Abonne() == 0) {
 			ra.addFlashAttribute("message", "Vous devez completez tous les champs!");
 			return "redirect:/type";
 		}

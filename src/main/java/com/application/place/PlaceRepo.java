@@ -8,8 +8,8 @@ import org.springframework.data.jpa.repository.Query;
 public interface PlaceRepo extends JpaRepository<Place, Integer> {
 
 	@Query("select p from Place p where p.Numero=?1 ")
-	Place recherchePlaceParDesignation(String place);
+	public Place recherchePlaceParDesignation(String place);
 
-	@Query("SELECT p FROM Place p LEFT JOIN Abonnement a ON p.id_place = a.id_place LEFT JOIN Reservation r ON p.id_place = r.id_place WHERE a.id_place IS NULL AND r.id_place IS NULL")
-	List<Place> placesDisponibles();
+	@Query("SELECT p FROM Place p LEFT JOIN Abonnement a ON p.id = a.place.id LEFT JOIN Reservation r ON p.id = r.place.id WHERE (a.place IS NULL  OR a.Etat = false) AND (r.place IS NULL OR r.Frais != 0) ")
+	public List<Place> placesDisponibles();
 }
