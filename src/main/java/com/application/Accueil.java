@@ -48,13 +48,15 @@ public class Accueil {
 		if (p != null) {
 			session.setAttribute("Personnel", p);
 
-			/*model.addAttribute("RevenuJournalier", stat.RevenuJournalier(LocalDate.now().toString()));
+			Double revenu = stat.RevenuJournalier(LocalDate.now().toString());
+
+			if (revenu == null) {
+				revenu = 0d;
+			}
+
+			model.addAttribute("RevenuJournalier", revenu);
 			model.addAttribute("NbreAbonne", stat.NbreAbonne());
-			model.addAttribute("NbreReservation", stat.NbreReservation(LocalDate.now().toString()));*/
-			
-			model.addAttribute("RevenuJournalier", 10000);
-			model.addAttribute("NbreAbonne", 3);
-			model.addAttribute("NbreReservation", 5);
+			model.addAttribute("NbreReservation", stat.NbreReservation(LocalDate.now().toString()));
 
 			return "Home";
 		}
@@ -62,6 +64,22 @@ public class Accueil {
 		model.addAttribute("message", "Nom d'utilisateur ou Mot de Passe incorrect!");
 
 		return "PageConnection";
+	}
+
+	@GetMapping("/dashBoard")
+	public String dashBoard(Model model) {
+
+		Double revenu = stat.RevenuJournalier(LocalDate.now().toString());
+
+		if (revenu == null) {
+			revenu = 0d;
+		}
+
+		model.addAttribute("RevenuJournalier", revenu);
+		model.addAttribute("NbreAbonne", stat.NbreAbonne());
+		model.addAttribute("NbreReservation", stat.NbreReservation(LocalDate.now().toString()));
+
+		return "Home";
 	}
 
 	@GetMapping("/Deconnection")

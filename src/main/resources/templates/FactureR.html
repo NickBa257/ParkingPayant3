@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+<title>Facturation</title>
+<link rel="stylesheet" href="Css/style.css" />
+<!-- Boxicons CDN Link -->
+<link href="boxicons-master/css/boxicons.min.css" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+</head>
+
+<body>
+
+	<div th:replace="~{inclusions/BarLateral :: BarLateral} "></div>
+
+	<section class="home-section">
+		<nav class="hidden-print">
+			<div class="sidebar-button">
+				<i class="bx bx-menu sidebarBtn"></i> <span class="dashboard">Facturation</span>
+			</div>
+
+			<div class="profile-details">
+				<!--<img src="images/profile.jpg" alt="">-->
+				<span class="admin_name">Entreprise Nom</span>
+			</div>
+		</nav>
+
+		<div class="home-content">
+
+			<div class="hidden-print espace"></div>
+
+			<h2 class="hidden-print">Apercu de la Facture</h2>
+
+			<div class="page">
+
+				<h3 style="text-align: center; text-decoration: underline;">Facture</h3>
+
+				<div class="Haut">
+
+					<div class="GGauche">
+
+						<div style="font-weight: bold">R/C:54474/744</div>
+						<div style="font-weight: bold">NIF:40057845652</div>
+						<div style="font-weight: bold">Adresse: Kigobe</div>
+
+					</div>
+
+					<div class="GDroite">
+
+						<div class="Droite">Entreprise Nom</div>
+						
+					</div>
+
+				</div>
+
+				<div class="s">
+
+							<p>- Numero : <span style="font-weight: bold" th:text="${r.id}"></span> </p>
+							
+							<p>- Immatriculation: <span style="font-weight: bold" th:text="${r.vehicule.Immatriculation}"></span> </p>
+							
+							<p>- Marque : <span style="font-weight: bold" th:text="${r.vehicule.Marque}"></span> </p>
+							
+							<p>- Modele : <span style="font-weight: bold" th:text="${r.vehicule.Modele}"></span></p>
+							
+							<p>- Date Entree : <span style="font-weight: bold" th:text="${r.Date_Entree}"></span></p>
+							
+							<p>- Date Sortie : <span style="font-weight: bold" th:text="${r.Date_Sortie}"></span>  </p>
+		
+				</div>
+
+				<div class="espace"></div>
+
+				<div>
+					<p class="total">Prix Total:<span style="font-weight: bold" th:text="${r.Frais}"></span> Fbu</p>
+				</div>
+
+				<div class="espace"></div>
+
+				<div class="Merci"
+					style="height: auto; width:100%; border-style: dotted; border-left: none; border-right: none;">
+					<p style="text-align: center;">Merci et A bientot</p>
+				</div>
+			</div>
+
+		</div>
+
+
+		<button class="hidden-print" style="position: relative; left: 70%;"
+			onclick="printFacture()" type="submit">
+			<i class="bx bx-printer"></i> Imprimer
+		</button>
+		
+		<form th:action="@{/reservation}" th:method="get">
+		<button class="hidden-print" style="position: relative; left: 70%;" type="submit" >
+			<i class="bx bx-printer"></i> Annuler
+		</button>
+		</form>
+
+		<div class="hidden-print espace"></div>
+
+	</section>
+
+	<div th:replace="~{inclusions/Pied :: Pied}"></div>
+
+</body>
+
+<script>
+	function printFacture() {
+		window.print();
+	}
+	
+	
+</script>
+
+</html>

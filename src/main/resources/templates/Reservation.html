@@ -57,7 +57,7 @@
 			    <div class="box">
 			      	
 			      	 <div>
-				        <form th:action="@{/RechercheV}" th:method="get">
+				        <form th:action="@{/RechercheRV}" th:method="get">
 	
 	                      <label>Plaque du vehicule:</label><input type="search" name="vehiculeRe">
 	                      <button type="submit">rechercher</button>
@@ -134,7 +134,7 @@
 						   <td th:text="${r.place.Numero}"></td>
 													   
 						   <td>
-						      <a  th:href="@{/Printreservation?(id=${r.id})}"> <i class='bx bxs-printer'></i></a>&nbsp;&nbsp;
+						      <a th:if="${r.Frais!=0}" th:href="@{/Printreservation?(id=${r.id})}"> <i class='bx bxs-printer'></i></a>&nbsp;&nbsp;
 						      <a th:href="@{/Payreservation?(id=${r.id}) }"> <i class='bx bxs-cash'></i>Payer</a>
 						   </td>
 						   

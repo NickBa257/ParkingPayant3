@@ -10,7 +10,7 @@ public interface VehiculeRepo  extends JpaRepository<Vehicule,Long> {
    @Query("select v from Vehicule v where v.Immatriculation=?1 ")	
    public Vehicule ChercherParImmatriculation(String Immatriculation);
 
-   @Query("select v from Vehicule v where v.Immatriculation='%?1%' ")	
+   @Query("select v from Vehicule v where v.Immatriculation=?1 ")	
    public List<Vehicule> Recherche(String Immatriculation);
 }
 

@@ -69,6 +69,30 @@ public class ReservationController {
 		return "Reservation";
 	}
 
+	@GetMapping("/RechercheRV")
+	public String RechercheRV(@RequestParam(defaultValue = "0") int pageR, @RequestParam(defaultValue = "5") int sizeR,
+			@RequestParam(defaultValue = "0") int pageV, @RequestParam(defaultValue = "5") int sizeV,
+			@RequestParam(name = "vehiculeRe", required = true) String vehiculeRe, Model model) {
+
+		if (model.getAttribute("message") != null) {
+			model.addAttribute("message", model.getAttribute("message"));
+		}
+
+		model.addAttribute("sizeR", sizeR);
+		model.addAttribute("currentPageR", pageR);
+		model.addAttribute("totalPagesR", ListeReservation(pageR, sizeR).size());
+		model.addAttribute("tabReservation", ListeReservation(pageR, sizeR));
+
+		model.addAttribute("tabVehicule", vehiculerepo.Recherche(vehiculeRe));
+		model.addAttribute("sizeV", sizeV);
+		model.addAttribute("currentPageV", pageV);
+		model.addAttribute("totalPagesV", ListeVehicule(pageV, sizeV).size());
+
+		model.addAttribute("tabPlace", ListePlace());
+
+		return "Reservation";
+	}
+
 	@PostMapping("/Areservation")
 	public String AjoutReservation(@RequestParam("vehicule") String nV, @RequestParam("place") String place,
 			RedirectAttributes ra) {
@@ -129,6 +153,15 @@ public class ReservationController {
 		}
 
 		return "redirect:/reservation";
+	}
+
+	@GetMapping("/Printreservation")
+	public String Impression(@RequestParam long id, Model model) {
+
+		Reservation r = reservationrepo.findById(id).get();
+		model.addAttribute("r", r);
+
+		return "FactureR";
 	}
 
 }
