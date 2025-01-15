@@ -45,10 +45,10 @@
 						<input type="text" id="Designation" name="Designation" th:field="*{Designation}" required> 
 						
 						<label for="Tarif_minute">Tarif par Minute*:</label> 
-						<input id="Tarif_minute" name="Tarif_minute" th:field="*{Tarif_minute}" required>
+						<input type="number" min="0" id="Tarif_minute" name="Tarif_minute" th:field="*{Tarif_minute}" required>
 						
-						<label for="Tarif_abonne">Tarif pour Abonnés*:</label> 
-						<input id="Tarif_abonne" name="Tarif_abonne" th:field="*{Tarif_Abonne}" required>
+						<label for="Tarif_abonne">Tarif pour Abonnés(mois)*:</label> 
+						<input type="number" min="0" id="Tarif_abonne" name="Tarif_abonne" th:field="*{Tarif_Abonne}" required>
 						
 
                         <button onclick="EnreT()" type="button">Enregistrer</button>
@@ -107,9 +107,7 @@
 							<i class="bx bx-chevron-right"></i>
 						</a>
 					</div>
-
-				
-				
+		
 			</div>
 
 		</div>

@@ -1,6 +1,5 @@
 package com.application.abonnement;
 
-import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -150,9 +149,7 @@ public class AbonnementController {
 
 		Abonnement ab = new Abonnement(v, c, periode, p);
 
-		long minutesPasse = (ChronoUnit.DAYS.between(ab.getDebut(), ab.getFin())) * 1440;
-
-		double aPaye = ab.getVehicule().getType().getTarif_Abonne() * minutesPasse;
+		double aPaye = ab.getVehicule().getType().getTarif_Abonne() * ab.getPeriode();
 
 		ab.setFrais(aPaye);
 
