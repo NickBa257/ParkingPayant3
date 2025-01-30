@@ -198,8 +198,10 @@
 						   <td th:text="${a.place.Numero}"></td>
 						   
 						   <td>
-						      <a th:href="@{/MIabonnement?(id=${a.id}) }"><i class='bx bxs-edit'></i></a>&nbsp;
-						      <a th:href="@{/Sabonnement?(id=${a.id}) }" th:name="${a.id}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>&nbsp;
+						   
+						      <a th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" th:href="@{/MIabonnement?(id=${a.id}) }"><i class='bx bxs-edit'></i></a>&nbsp;
+						      <a th:if="${session.Personnel.groupe.Designation.equalsIgnoreCase('AdMin')}" th:href="@{/Sabonnement?(id=${a.id}) }" th:name="${a.id}" onclick="return confirm('Voulez-vous vraiment supprimer '+this.name+' ?');"> <i class='bx bxs-trash'></i> </a>&nbsp;
+						   
 						   <a th:if="${a.Frais!=0}" th:href="@{/printAbonnement?(id=${a.id})}"> <i class='bx bxs-printer'></i></a>
 						   </td>   
 						</tr>
