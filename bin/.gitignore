@@ -12,6 +12,9 @@ target/
 .settings
 .springBeans
 .sts4-cache
+*.svg
+bin/src/main/
+bin/src/main/**/*.class
 
 ### IntelliJ IDEA ###
 .idea

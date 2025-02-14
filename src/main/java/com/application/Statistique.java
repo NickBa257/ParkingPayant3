@@ -15,5 +15,8 @@ public interface Statistique extends JpaRepository<Reservation, Long> {
 
 	@Query(value = "select count(r.id_reservation) from Reservation r where r.frais=0 and r.date_entree like %?1% ", nativeQuery = true)
 	int NbreReservation(String date);
+	
+	@Query("SELECT count(p.id) FROM Place p LEFT JOIN Abonnement a ON p.id = a.place.id LEFT JOIN Reservation r ON p.id = r.place.id WHERE (a.place IS NULL  OR a.Etat = false) AND (r.place IS NULL OR r.Frais != 0) ")
+	public int nbrePlaceDispo();
 
 }

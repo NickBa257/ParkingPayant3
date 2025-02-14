@@ -13,6 +13,7 @@ target/
 .springBeans
 .sts4-cache
 *.svg
+bin/
 bin/src/main/
 bin/src/main/**/*.class
 
