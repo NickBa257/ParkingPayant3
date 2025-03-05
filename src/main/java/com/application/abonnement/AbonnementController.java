@@ -5,6 +5,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Sort.Direction;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,17 +37,18 @@ public class AbonnementController {
 	PlaceRepo placeRepo;
 
 	public List<Abonnement> ListeAbonnement(int pageA, int sizeA) {
-		Pageable pageable = PageRequest.of(pageA, sizeA);
+	
+		Pageable pageable = PageRequest.of(pageA, sizeA,Sort.by(Direction.DESC, "id"));
 		return abonnementrepo.findAll(pageable).getContent();
 	}
 
 	public List<Client> ListeClient(int pageC, int sizeC) {
-		Pageable pageable = PageRequest.of(pageC, sizeC);
+		Pageable pageable = PageRequest.of(pageC, sizeC,Sort.by(Direction.DESC, "id"));
 		return clientrepo.findAll(pageable).getContent();
 	}
 
 	public List<Vehicule> ListeVehicule(int pageV, int sizeV) {
-		Pageable pageable = PageRequest.of(pageV, sizeV);
+		Pageable pageable = PageRequest.of(pageV, sizeV,Sort.by(Direction.DESC, "id"));
 		return vehiculerepo.findAll(pageable).getContent();
 	}
 

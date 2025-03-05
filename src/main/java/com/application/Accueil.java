@@ -79,6 +79,7 @@ public class Accueil {
 		model.addAttribute("RevenuJournalier", revenu);
 		model.addAttribute("NbreAbonne", stat.NbreAbonne());
 		model.addAttribute("NbreReservation", stat.NbreReservation(LocalDate.now().toString()));
+		model.addAttribute("nbrePlaceDispo",stat.nbrePlaceDispo());
 
 		return "Home";
 	}
