@@ -16,39 +16,45 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.application.client.Client;
 import com.application.client.ClientRepo;
+import com.application.personnel.Personnel;
 import com.application.place.Place;
 import com.application.place.PlaceRepo;
 import com.application.vehicule.Vehicule;
 import com.application.vehicule.VehiculeRepo;
 
+import jakarta.servlet.http.HttpSession;
+
 @Controller
 public class AbonnementController {
 
 	@Autowired
-	AbonnementRepo abonnementrepo;
+	private AbonnementRepo abonnementrepo;
 
 	@Autowired
-	ClientRepo clientrepo;
+	private ClientRepo clientrepo;
 
 	@Autowired
-	VehiculeRepo vehiculerepo;
+	private VehiculeRepo vehiculerepo;
 
 	@Autowired
-	PlaceRepo placeRepo;
+	private PlaceRepo placeRepo;
+
+	@Autowired
+	private HttpSession session;
 
 	public List<Abonnement> ListeAbonnement(int pageA, int sizeA) {
-	
-		Pageable pageable = PageRequest.of(pageA, sizeA,Sort.by(Direction.DESC, "id"));
+
+		Pageable pageable = PageRequest.of(pageA, sizeA, Sort.by(Direction.DESC, "id"));
 		return abonnementrepo.findAll(pageable).getContent();
 	}
 
 	public List<Client> ListeClient(int pageC, int sizeC) {
-		Pageable pageable = PageRequest.of(pageC, sizeC,Sort.by(Direction.DESC, "id"));
+		Pageable pageable = PageRequest.of(pageC, sizeC, Sort.by(Direction.DESC, "id"));
 		return clientrepo.findAll(pageable).getContent();
 	}
 
 	public List<Vehicule> ListeVehicule(int pageV, int sizeV) {
-		Pageable pageable = PageRequest.of(pageV, sizeV,Sort.by(Direction.DESC, "id"));
+		Pageable pageable = PageRequest.of(pageV, sizeV, Sort.by(Direction.DESC, "id"));
 		return vehiculerepo.findAll(pageable).getContent();
 	}
 
@@ -146,6 +152,12 @@ public class AbonnementController {
 		Vehicule v = vehiculerepo.ChercherParImmatriculation(vehiculeNom);
 		Place p = placeRepo.recherchePlaceParDesignation(place);
 
+		Personnel persoEnCours = null;
+
+		if (session.getAttribute("Personnel") instanceof Personnel) {
+			persoEnCours = (Personnel) session.getAttribute("Personnel");
+		}
+
 		if (c == null || v == null || p == null) {
 			return "redirect:/abonnement";
 		}
@@ -155,6 +167,7 @@ public class AbonnementController {
 		double aPaye = ab.getVehicule().getType().getTarif_Abonne() * ab.getPeriode();
 
 		ab.setFrais(aPaye);
+		ab.setPersonnel(persoEnCours);
 
 		abonnementrepo.save(ab);
 

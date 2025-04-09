@@ -21,10 +21,10 @@ import com.application.bloc.BlocRepo;
 public class PlaceController {
 
 	@Autowired
-	PlaceRepo placerepo;
+	private PlaceRepo placerepo;
 
 	@Autowired
-	BlocRepo blocrepo;
+	private BlocRepo blocrepo;
 
 	public List<Bloc> ListeBloc() {
 		return blocrepo.findAll();

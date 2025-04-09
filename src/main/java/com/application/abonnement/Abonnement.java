@@ -6,6 +6,7 @@ import java.time.temporal.ChronoUnit;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import com.application.client.Client;
+import com.application.personnel.Personnel;
 import com.application.place.Place;
 import com.application.vehicule.Vehicule;
 
@@ -50,6 +51,10 @@ public class Abonnement {
 	@JoinColumn(name = "idPlace", nullable = false)
 	private Place place;
 
+	@ManyToOne
+	@JoinColumn(name = "idPersonnel")
+	private Personnel personnel;
+
 	public Abonnement() {
 		super();
 	}
@@ -82,7 +87,7 @@ public class Abonnement {
 		} else {
 			Etat = false;
 		}
-		
+
 		this.place = place;
 	}
 
@@ -173,6 +178,14 @@ public class Abonnement {
 
 	public void setPlace(Place place) {
 		this.place = place;
+	}
+
+	public Personnel getPersonnel() {
+		return personnel;
+	}
+
+	public void setPersonnel(Personnel personnel) {
+		this.personnel = personnel;
 	}
 
 }

@@ -16,30 +16,36 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.application.personnel.Personnel;
 import com.application.place.Place;
 import com.application.place.PlaceRepo;
 import com.application.vehicule.Vehicule;
 import com.application.vehicule.VehiculeRepo;
 
+import jakarta.servlet.http.HttpSession;
+
 @Controller
 public class ReservationController {
 
 	@Autowired
-	ReservationRepo reservationrepo;
+	private ReservationRepo reservationrepo;
 
 	@Autowired
-	VehiculeRepo vehiculerepo;
+	private VehiculeRepo vehiculerepo;
 
 	@Autowired
-	PlaceRepo placeRepo;
+	private PlaceRepo placeRepo;
+
+	@Autowired
+	private HttpSession session;
 
 	public List<Reservation> ListeReservation(int pageR, int sizeR) {
-		Pageable pageable = PageRequest.of(pageR, sizeR,Sort.by(Direction.DESC, "id"));
+		Pageable pageable = PageRequest.of(pageR, sizeR, Sort.by(Direction.DESC, "id"));
 		return reservationrepo.findAll(pageable).getContent();
 	}
 
 	public List<Vehicule> ListeVehicule(int pageV, int sizeV) {
-		Pageable pageable = PageRequest.of(pageV, sizeV,Sort.by(Direction.DESC, "id"));
+		Pageable pageable = PageRequest.of(pageV, sizeV, Sort.by(Direction.DESC, "id"));
 		return vehiculerepo.findAll(pageable).getContent();
 	}
 
@@ -133,6 +139,12 @@ public class ReservationController {
 
 		Reservation r = reservationrepo.findById(id).get();
 
+		Personnel persoEnCours = null;
+
+		if (session.getAttribute("Personnel") instanceof Personnel) {
+			persoEnCours = (Personnel) session.getAttribute("Personnel");
+		}
+
 		if (r.getFrais() == 0) {
 
 			r.setDate_Sortie(LocalDateTime.now());
@@ -143,17 +155,16 @@ public class ReservationController {
 
 			Frais = r.getVehicule().getType().getTarif_minute() * TempsEcouleMinutes;
 			r.setFrais(Frais);
+			r.setPersonnel(persoEnCours);
 
 			reservationrepo.save(r);
 
 			ra.addFlashAttribute("message", "Paiement de " + Frais + " avec success.");
 
 		} else {
-
 			ra.addFlashAttribute("message", "Le vehicule est en ordre!");
-
 		}
-
+		
 		return "redirect:/reservation";
 	}
 

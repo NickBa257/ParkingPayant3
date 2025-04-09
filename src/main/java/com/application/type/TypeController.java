@@ -18,7 +18,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class TypeController {
 
 	@Autowired
-	TypeRepo typerepo;
+	private TypeRepo typerepo;
 
 	public List<Type> ListeType(int pge, int size) {
 

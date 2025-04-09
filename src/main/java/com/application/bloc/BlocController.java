@@ -18,7 +18,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class BlocController {
 
 	@Autowired
-	BlocRepo blocrepo;
+	private BlocRepo blocrepo;
 
 	public List<Bloc> ListeBloc(int pge, int size) {
 

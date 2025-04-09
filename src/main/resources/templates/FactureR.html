@@ -44,7 +44,7 @@
 						<div style="font-weight: bold">R/C:54474/744</div>
 						<div style="font-weight: bold">NIF:40057845652</div>
 						<div style="font-weight: bold">Adresse: Kigobe</div>
-
+						<div>Caissier: <span th:text="${r.personnel.Nom}"></span> </div>
 					</div>
 
 					<div class="GDroite">
@@ -110,9 +110,7 @@
 <script>
 	function printFacture() {
 		window.print();
-	}
-	
-	
+	}	
 </script>
 
 </html>

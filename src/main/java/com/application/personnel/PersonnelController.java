@@ -23,15 +23,15 @@ import jakarta.servlet.http.HttpSession;
 public class PersonnelController {
 
 	@Autowired
-	PersonnelRepo personnelrepo;
+	private PersonnelRepo personnelrepo;
 
-	Personnel personnel;
-
-	@Autowired
-	GroupeRepo grouperepo;
+	private Personnel personnel;
 
 	@Autowired
-	HttpSession session;
+	private GroupeRepo grouperepo;
+
+	@Autowired
+	private HttpSession session;
 
 	public List<Groupe> ListeGroupe() {
 		return grouperepo.findAll();

@@ -21,10 +21,10 @@ import com.application.type.TypeRepo;
 public class VehiculeController {
 
 	@Autowired
-	VehiculeRepo vehiculerepo;
+	private VehiculeRepo vehiculerepo;
 
 	@Autowired
-	TypeRepo typerepo;
+	private TypeRepo typerepo;
 
 	public List<Type> ListeType() {
 		return typerepo.findAll();
@@ -58,8 +58,8 @@ public class VehiculeController {
 	@PostMapping("/Avehicule")
 	public String AjoutVehicule(@ModelAttribute Vehicule vehicule, RedirectAttributes ra) {
 
-		if (vehicule.getImmatriculation().isBlank() || vehicule.getMarque().isBlank()
-				|| vehicule.getModele().isBlank() || vehicule.getType() == null) {
+		if (vehicule.getImmatriculation().isBlank() || vehicule.getMarque().isBlank() || vehicule.getModele().isBlank()
+				|| vehicule.getType() == null) {
 			ra.addFlashAttribute("message", "Vous devez completez tous les champs!");
 			return "redirect:/vehicule";
 		}
@@ -97,8 +97,8 @@ public class VehiculeController {
 	@PostMapping("/MFvehicule")
 	public String MFinal(@ModelAttribute Vehicule vehicule, RedirectAttributes ra) {
 
-		if (vehicule.getImmatriculation().isBlank() || vehicule.getMarque().isBlank()
-				|| vehicule.getModele().isBlank() || vehicule.getType() == null) {
+		if (vehicule.getImmatriculation().isBlank() || vehicule.getMarque().isBlank() || vehicule.getModele().isBlank()
+				|| vehicule.getType() == null) {
 
 			ra.addFlashAttribute("message", "Vous devez completez tous les champs!");
 

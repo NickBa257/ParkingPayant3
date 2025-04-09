@@ -17,13 +17,13 @@ import jakarta.servlet.http.HttpSession;
 public class Accueil {
 
 	@Autowired
-	Authentification auth;
+	private Authentification auth;
 
 	@Autowired
-	HttpSession session;
+	private HttpSession session;
 
 	@Autowired
-	Statistique stat;
+	private Statistique stat;
 
 	@GetMapping({ "/home", "/" })
 	public String maison(Model model) {
@@ -57,7 +57,7 @@ public class Accueil {
 			model.addAttribute("RevenuJournalier", revenu);
 			model.addAttribute("NbreAbonne", stat.NbreAbonne());
 			model.addAttribute("NbreReservation", stat.NbreReservation(LocalDate.now().toString()));
-			model.addAttribute("nbrePlaceDispo",stat.nbrePlaceDispo());
+			model.addAttribute("nbrePlaceDispo", stat.nbrePlaceDispo());
 
 			return "Home";
 		}
@@ -79,7 +79,7 @@ public class Accueil {
 		model.addAttribute("RevenuJournalier", revenu);
 		model.addAttribute("NbreAbonne", stat.NbreAbonne());
 		model.addAttribute("NbreReservation", stat.NbreReservation(LocalDate.now().toString()));
-		model.addAttribute("nbrePlaceDispo",stat.nbrePlaceDispo());
+		model.addAttribute("nbrePlaceDispo", stat.nbrePlaceDispo());
 
 		return "Home";
 	}

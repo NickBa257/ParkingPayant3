@@ -18,7 +18,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class ClientController {
 
 	@Autowired
-	ClientRepo clientrepo;
+	private ClientRepo clientrepo;
 
 	public List<Client> ListeClient(int pge, int size) {
 

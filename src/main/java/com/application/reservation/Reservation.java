@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
+import com.application.personnel.Personnel;
 import com.application.place.Place;
 import com.application.vehicule.Vehicule;
 
@@ -38,6 +39,10 @@ public class Reservation {
 	@ManyToOne
 	@JoinColumn(name = "idPlace", nullable = false)
 	private Place place;
+
+	@ManyToOne
+	@JoinColumn(name = "idPersonnel")
+	private Personnel personnel;
 
 	public Reservation() {
 		super();
@@ -106,6 +111,14 @@ public class Reservation {
 
 	public void setPlace(Place place) {
 		this.place = place;
+	}
+
+	public Personnel getPersonnel() {
+		return personnel;
+	}
+
+	public void setPersonnel(Personnel personnel) {
+		this.personnel = personnel;
 	}
 
 }

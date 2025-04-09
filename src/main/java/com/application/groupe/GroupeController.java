@@ -16,7 +16,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class GroupeController {
 
 	@Autowired
-	GroupeRepo grouperepo;
+	private GroupeRepo grouperepo;
 
 	public ArrayList<Groupe> ListeGroupe() {
 		
